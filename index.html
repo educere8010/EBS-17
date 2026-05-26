@@ -1,0 +1,2368 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>수능특강 EBS-17 | 에듀케레 영수학원</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Playfair+Display:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+  font-family:'Noto Sans KR', sans-serif;
+  background:#f5f5f0;
+  color:#222;
+  line-height:1.7;
+  min-height:100vh;
+}
+.sidebar {
+  position:fixed; left:0; top:0;
+  width:280px; height:100vh;
+  background:#1a2744;
+  color:#fff;
+  padding:30px 22px;
+  overflow-y:auto;
+  z-index:100;
+  box-shadow:2px 0 20px rgba(0,0,0,0.15);
+}
+.sidebar h1 {
+  font-family:'Playfair Display', serif;
+  font-size:22px;
+  color:#c8a84b;
+  margin-bottom:6px;
+  letter-spacing:0.5px;
+  font-weight:900;
+}
+.sidebar .academy {
+  font-size:13px;
+  color:#e8e2cf;
+  margin-bottom:24px;
+  letter-spacing:0.3px;
+  border-bottom:1px solid rgba(200,168,75,0.3);
+  padding-bottom:14px;
+}
+.sidebar .series-title {
+  font-size:11px;
+  color:#9ba8c5;
+  margin-bottom:14px;
+  letter-spacing:1.2px;
+  text-transform:uppercase;
+}
+.passage-list { list-style:none; }
+.passage-list li {
+  padding:12px 14px;
+  margin-bottom:6px;
+  background:rgba(255,255,255,0.04);
+  border-radius:6px;
+  cursor:pointer;
+  transition:all 0.2s;
+  border-left:3px solid transparent;
+  font-size:14px;
+}
+.passage-list li:hover {
+  background:rgba(200,168,75,0.15);
+  border-left-color:#c8a84b;
+}
+.passage-list li.active {
+  background:rgba(200,168,75,0.22);
+  border-left-color:#c8a84b;
+  color:#fff;
+  font-weight:500;
+}
+.passage-list li .num {
+  font-family:'EB Garamond', serif;
+  font-size:16px;
+  font-weight:600;
+  color:#c8a84b;
+  margin-right:8px;
+}
+.passage-list li .ttl { font-size:13px; }
+.sidebar-footer {
+  margin-top:30px;
+  padding-top:18px;
+  border-top:1px solid rgba(200,168,75,0.25);
+  font-size:11px;
+  color:#9ba8c5;
+  line-height:1.6;
+}
+.main { margin-left:280px; padding:40px 60px; max-width:1100px; }
+.cover {
+  text-align:center;
+  padding:80px 40px 60px;
+  background:linear-gradient(135deg,#1a2744 0%,#2a3a5c 100%);
+  color:#fff;
+  border-radius:14px;
+  margin-bottom:30px;
+  box-shadow:0 10px 40px rgba(26,39,68,0.2);
+}
+.cover .academy-name {
+  font-family:'Playfair Display', serif;
+  font-size:18px;
+  color:#c8a84b;
+  letter-spacing:3px;
+  margin-bottom:8px;
+  text-transform:uppercase;
+}
+.cover .academy-ko {
+  font-size:15px;
+  color:#e8e2cf;
+  margin-bottom:40px;
+  letter-spacing:2px;
+}
+.cover h2 {
+  font-family:'Playfair Display', serif;
+  font-size:48px;
+  margin-bottom:14px;
+  color:#fff;
+  font-weight:900;
+  letter-spacing:1px;
+}
+.cover .subtitle {
+  font-size:18px;
+  color:#c8a84b;
+  margin-bottom:30px;
+  letter-spacing:1px;
+}
+.cover .desc {
+  font-size:14px;
+  color:#d4dae8;
+  max-width:520px;
+  margin:0 auto;
+  line-height:1.8;
+}
+.tabs {
+  display:flex;
+  flex-wrap:wrap;
+  gap:4px;
+  background:#fff;
+  padding:8px;
+  border-radius:10px;
+  margin-bottom:24px;
+  box-shadow:0 2px 12px rgba(0,0,0,0.06);
+  position:sticky;
+  top:0;
+  z-index:50;
+}
+.tab {
+  padding:10px 16px;
+  background:transparent;
+  border:none;
+  cursor:pointer;
+  font-family:'Noto Sans KR', sans-serif;
+  font-size:13px;
+  color:#666;
+  border-radius:6px;
+  font-weight:500;
+  transition:all 0.18s;
+  letter-spacing:0.2px;
+}
+.tab:hover { background:#f5f0e0; color:#1a2744; }
+.tab.active {
+  background:#1a2744;
+  color:#c8a84b;
+  font-weight:700;
+}
+.tab-content { display:none; animation:fadeIn 0.3s; }
+.tab-content.active { display:block; }
+@keyframes fadeIn { from{opacity:0;transform:translateY(8px);} to{opacity:1;transform:translateY(0);} }
+.passage-block { display:none; }
+.passage-block.active { display:block; }
+.card {
+  background:#fff;
+  padding:36px 40px;
+  border-radius:10px;
+  box-shadow:0 2px 14px rgba(0,0,0,0.06);
+  margin-bottom:20px;
+}
+.card h3 {
+  font-family:'Playfair Display', serif;
+  color:#1a2744;
+  font-size:24px;
+  margin-bottom:8px;
+  border-bottom:3px solid #c8a84b;
+  padding-bottom:10px;
+  display:inline-block;
+}
+.card .sub {
+  font-size:13px;
+  color:#888;
+  margin-bottom:20px;
+  margin-top:6px;
+}
+.full-text {
+  font-family:'EB Garamond', serif;
+  font-size:17px;
+  line-height:1.9;
+  color:#222;
+  text-align:justify;
+  padding:24px 28px;
+  background:#fafaf3;
+  border-left:4px solid #c8a84b;
+  border-radius:6px;
+  margin-top:14px;
+}
+.full-text-box {
+  font-family:'EB Garamond', serif;
+  font-size:17px;
+  line-height:1.9;
+  color:#222;
+  text-align:justify;
+  padding:22px 26px;
+  background:#fff;
+  border:2px solid #1a2744;
+  border-radius:6px;
+  margin-bottom:30px;
+}
+.sentence-block {
+  margin-bottom:26px;
+  padding-bottom:24px;
+  border-bottom:1px dashed #ddd;
+}
+.sentence-block:last-child { border-bottom:none; }
+.sent-num {
+  display:inline-block;
+  font-family:'EB Garamond', serif;
+  font-size:20px;
+  color:#c8a84b;
+  font-weight:700;
+  margin-right:6px;
+}
+.eng-box {
+  font-family:'EB Garamond', serif;
+  font-size:16px;
+  line-height:1.7;
+  padding:14px 18px;
+  background:#fff;
+  border:1px solid #ccc;
+  border-left:4px solid #2e75b6;
+  border-radius:4px;
+  margin:8px 0 12px;
+}
+.slash {
+  font-size:14px;
+  color:#444;
+  background:#fafaf3;
+  padding:10px 14px;
+  border-radius:4px;
+  margin-bottom:6px;
+  line-height:1.8;
+}
+.literal {
+  font-size:14px;
+  color:#1a2744;
+  padding:6px 14px;
+  margin-bottom:10px;
+}
+.literal::before { content:"→ "; color:#c8a84b; font-weight:bold; }
+.grammar-list { padding-left:6px; }
+.grammar-item {
+  font-size:13px;
+  margin-bottom:6px;
+  background:#fff8dd;
+  border-left:3px solid #c8a84b;
+  padding:8px 12px;
+  border-radius:3px;
+}
+.gm-name { font-weight:700; color:#7f6000; }
+.gm-ex { color:#333; }
+.gm-pt { color:#b06000; font-style:italic; }
+.word-grid { display:grid; gap:10px; }
+.word-row {
+  display:grid;
+  grid-template-columns:160px 1fr 70px 1.4fr;
+  gap:14px;
+  padding:11px 14px;
+  background:#fafaf3;
+  border-radius:5px;
+  align-items:center;
+  font-size:14px;
+}
+.word-row:hover { background:#fff3c8; }
+.word-en {
+  font-family:'EB Garamond', serif;
+  font-weight:700;
+  color:#1a2744;
+  font-size:16px;
+}
+.word-ko { color:#333; }
+.word-pos {
+  font-style:italic;
+  color:#888;
+  font-family:'EB Garamond', serif;
+  font-size:13px;
+  text-align:center;
+}
+.word-deriv { color:#666; font-size:13px; }
+.translation {
+  font-size:15px;
+  line-height:2.0;
+  color:#222;
+  padding:20px 24px;
+  background:#fafaf3;
+  border-radius:6px;
+  text-align:justify;
+}
+.theme-box { margin-bottom:18px; }
+.theme-label {
+  display:inline-block;
+  background:#1a2744;
+  color:#c8a84b;
+  padding:5px 14px;
+  border-radius:14px;
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:1px;
+  margin-bottom:8px;
+}
+.theme-content {
+  font-size:15px;
+  line-height:1.8;
+  color:#222;
+  padding:14px 20px;
+  background:#fafaf3;
+  border-left:4px solid #c8a84b;
+  border-radius:4px;
+}
+.structure-flow {
+  display:flex;
+  gap:10px;
+  margin-top:12px;
+  flex-wrap:wrap;
+}
+.flow-step {
+  flex:1;
+  min-width:180px;
+  padding:14px 16px;
+  background:#fff;
+  border:2px solid #c8a84b;
+  border-radius:6px;
+  font-size:13px;
+  line-height:1.6;
+  position:relative;
+}
+.flow-step .step-num {
+  display:block;
+  font-family:'EB Garamond', serif;
+  font-size:13px;
+  font-weight:700;
+  color:#c8a84b;
+  margin-bottom:4px;
+  letter-spacing:1px;
+}
+.background {
+  font-size:14.5px;
+  line-height:1.9;
+  color:#222;
+  padding:20px 24px;
+  background:#fafaf3;
+  border-left:4px solid #2e75b6;
+  border-radius:6px;
+}
+.background h4 {
+  color:#1a2744;
+  font-size:16px;
+  margin-bottom:8px;
+  margin-top:14px;
+}
+.background h4:first-child { margin-top:0; }
+.background p { margin-bottom:10px; }
+.background strong { color:#7f6000; background:#fff2cc; padding:2px 5px; border-radius:3px; }
+.quiz-block {
+  margin-bottom:28px;
+  padding:22px 26px;
+  background:#fafaf3;
+  border-radius:8px;
+  border-left:4px solid #1a2744;
+}
+.quiz-q {
+  font-size:15px;
+  font-weight:700;
+  color:#1a2744;
+  margin-bottom:14px;
+  line-height:1.7;
+}
+.quiz-q .qtype {
+  display:inline-block;
+  background:#c8a84b;
+  color:#1a2744;
+  font-size:11px;
+  padding:3px 9px;
+  border-radius:10px;
+  margin-right:8px;
+  letter-spacing:0.5px;
+  font-weight:700;
+}
+.quiz-passage {
+  font-family:'EB Garamond', serif;
+  font-size:15px;
+  line-height:1.8;
+  background:#fff;
+  padding:14px 18px;
+  border:1px solid #ddd;
+  border-radius:4px;
+  margin-bottom:14px;
+}
+.quiz-opts { list-style:none; }
+.quiz-opts li {
+  padding:10px 16px;
+  background:#fff;
+  border:1px solid #e0e0e0;
+  border-radius:5px;
+  margin-bottom:8px;
+  cursor:pointer;
+  transition:all 0.15s;
+  font-size:14px;
+  line-height:1.6;
+}
+.quiz-opts li:hover { background:#fff8dd; border-color:#c8a84b; }
+.quiz-opts li.correct { background:#d4edda; border-color:#28a745; color:#155724; font-weight:600; }
+.quiz-opts li.wrong { background:#f8d7da; border-color:#dc3545; color:#721c24; }
+.quiz-opts li .opt-num {
+  font-family:'EB Garamond', serif;
+  font-weight:700;
+  color:#c8a84b;
+  margin-right:8px;
+}
+.quiz-fb {
+  margin-top:10px;
+  padding:10px 14px;
+  border-radius:4px;
+  font-size:13px;
+  display:none;
+}
+.quiz-fb.show { display:block; }
+.quiz-fb.ok { background:#d4edda; color:#155724; }
+.quiz-fb.ng { background:#f8d7da; color:#721c24; }
+.reset-btn {
+  margin-top:8px;
+  padding:6px 14px;
+  background:#1a2744;
+  color:#c8a84b;
+  border:none;
+  border-radius:4px;
+  font-size:12px;
+  cursor:pointer;
+  font-family:'Noto Sans KR', sans-serif;
+}
+.reset-btn:hover { background:#2a3a5c; }
+.essay-block {
+  margin-bottom:24px;
+  padding:22px 26px;
+  background:#fff;
+  border-radius:8px;
+  border:2px solid #c8a84b;
+}
+.essay-q {
+  font-size:15px;
+  font-weight:700;
+  color:#1a2744;
+  margin-bottom:8px;
+  line-height:1.7;
+}
+.essay-cond {
+  font-size:13px;
+  color:#7f6000;
+  background:#fff2cc;
+  padding:6px 12px;
+  border-radius:4px;
+  margin-bottom:12px;
+  display:inline-block;
+}
+.essay-area {
+  width:100%;
+  min-height:90px;
+  padding:12px 14px;
+  border:1px solid #ccc;
+  border-radius:4px;
+  font-family:'Noto Sans KR', sans-serif;
+  font-size:14px;
+  line-height:1.7;
+  resize:vertical;
+  margin-bottom:10px;
+}
+.essay-area:focus { outline:none; border-color:#c8a84b; box-shadow:0 0 0 2px #fff2cc; }
+.essay-toggle {
+  padding:8px 16px;
+  background:#1a2744;
+  color:#c8a84b;
+  border:none;
+  border-radius:4px;
+  font-size:13px;
+  cursor:pointer;
+  font-family:'Noto Sans KR', sans-serif;
+  font-weight:500;
+}
+.essay-toggle:hover { background:#2a3a5c; }
+.essay-ans {
+  display:none;
+  margin-top:12px;
+  padding:14px 18px;
+  background:#e2efda;
+  border-left:4px solid #375623;
+  border-radius:4px;
+  font-size:14px;
+  line-height:1.8;
+  color:#375623;
+}
+.essay-ans.show { display:block; }
+.essay-ans strong { color:#1a2744; }
+@media (max-width:900px) {
+  .sidebar { width:240px; padding:20px 16px; }
+  .main { margin-left:240px; padding:24px; }
+  .cover h2 { font-size:32px; }
+  .word-row { grid-template-columns:1fr; gap:4px; padding:10px 14px; }
+  .word-pos { text-align:left; }
+}
+</style>
+</head>
+<body>
+
+<aside class="sidebar">
+  <h1>에듀케레</h1>
+  <div class="academy">에듀케레 영수학원</div>
+  <div class="series-title">수능특강 EBS-17</div>
+  <ul class="passage-list">
+    <li class="active" onclick="showPassage(1)"><span class="num">1</span><span class="ttl">Stories Dominate</span></li>
+    <li onclick="showPassage(2)"><span class="num">2</span><span class="ttl">Deep vs Shallow Work</span></li>
+    <li onclick="showPassage(3)"><span class="num">3</span><span class="ttl">Symbols &amp; Reality</span></li>
+    <li onclick="showPassage(4)"><span class="num">4</span><span class="ttl">Depression Disorder</span></li>
+    <li onclick="showPassage(5)"><span class="num">5</span><span class="ttl">Analogies in Philosophy</span></li>
+  </ul>
+  <div class="sidebar-footer">
+    경남 양산시 물금읍<br>
+    Tel. 055-363-8010<br>
+    EDUCERE English Lab
+  </div>
+</aside>
+
+<main class="main">
+
+<div class="cover">
+  <div class="academy-name">EDUCERE</div>
+  <div class="academy-ko">에듀케레 영수학원</div>
+  <h2>EBS-17</h2>
+  <div class="subtitle">수능특강 영어 독해 분석</div>
+  <div class="desc">
+    5개 지문에 대한 문장 단위 정밀 분석과 인터랙티브 변형문제를 통해<br>
+    독해력과 사고력을 함께 훈련합니다.
+  </div>
+</div>
+
+<!-- ============ 지문 1: Stories Dominate ============ -->
+<div class="passage-block active" id="p1">
+
+<div class="tabs">
+  <button class="tab active" onclick="showTab(1,'full')">① 전문</button>
+  <button class="tab" onclick="showTab(1,'analysis')">② 문장분석</button>
+  <button class="tab" onclick="showTab(1,'words')">③ 핵심단어·표현</button>
+  <button class="tab" onclick="showTab(1,'trans')">④ 전문해석</button>
+  <button class="tab" onclick="showTab(1,'theme')">⑤ 주제·요지</button>
+  <button class="tab" onclick="showTab(1,'bg')">⑥ 배경지식</button>
+  <button class="tab" onclick="showTab(1,'quiz')">⑦ 변형문제</button>
+</div>
+
+<!-- ① 전문 -->
+<div class="tab-content active" id="p1-full">
+<div class="card">
+<h3>Stories Dominate Statistics</h3>
+<div class="sub">사실 vs 이야기 — 진짜 충돌은 이야기 사이에서 일어난다</div>
+<div class="full-text">
+While stories clearly dominate statistics from both memorability and persuasiveness perspectives, it's rarely a battle between facts and anecdotes — or even facts and other facts. The real clash is actually between stories: the predominant incumbent and a new challenger. As storytelling creatures, we routinely form narratives to help us understand the world around us. When we experience different events or encounter various facts, our minds seek to make sense of them by forming stories around them. For example, if you have had some bad experiences with graduates from a particular university, you may create a negative narrative in your mind about people who went to that school. Suddenly, you judge everyone from the university by what you've experienced on just a few unfortunate occasions. Sometimes these internal narratives we form not only shape our beliefs and opinions but also become deeply rooted in our identity. For example, the narratives you have formed around gun control or climate change are most likely related with your political ideology — who you are as an individual.
+</div>
+</div>
+</div>
+
+<!-- ② 문장분석 -->
+<div class="tab-content" id="p1-analysis">
+<div class="card">
+<h3>Sentence Analysis</h3>
+<div class="sub">문장별 정밀 분석 · 직독직해 · 출제포인트</div>
+
+<div class="full-text-box">
+While stories clearly dominate statistics from both memorability and persuasiveness perspectives, it's rarely a battle between facts and anecdotes — or even facts and other facts. The real clash is actually between stories: the predominant incumbent and a new challenger. As storytelling creatures, we routinely form narratives to help us understand the world around us. When we experience different events or encounter various facts, our minds seek to make sense of them by forming stories around them. For example, if you have had some bad experiences with graduates from a particular university, you may create a negative narrative in your mind about people who went to that school. Suddenly, you judge everyone from the university by what you've experienced on just a few unfortunate occasions. Sometimes these internal narratives we form not only shape our beliefs and opinions but also become deeply rooted in our identity. For example, the narratives you have formed around gun control or climate change are most likely related with your political ideology — who you are as an individual.
+</div>
+
+<!-- 문장 1 -->
+<div class="sentence-block">
+<span class="sent-num">①</span>
+<div class="eng-box">While stories clearly dominate statistics from both memorability and persuasiveness perspectives, it's rarely a battle between facts and anecdotes — or even facts and other facts.</div>
+<div class="slash">While stories clearly dominate statistics / from both memorability and persuasiveness perspectives, / it's rarely a battle / between facts and anecdotes / — or even facts and other facts.</div>
+<div class="literal">이야기가 통계를 분명히 압도하지만 / 기억 용이성과 설득력의 관점 둘 다에서 / 그것은 좀처럼 싸움이 아니다 / 사실과 일화 사이의 / 또는 심지어 사실과 다른 사실 사이의</div>
+<div class="grammar-list">
+<div class="grammar-item"><span class="gm-name">◆ 양보의 접속사 While (~이지만)</span> <span class="gm-ex">▶ While stories dominate ~, it's rarely ~</span> <span class="gm-pt">★ "비록 ~일지라도" 양보의 의미; Although/Though와 동의어 — 어법 출제</span></div>
+<div class="grammar-item"><span class="gm-name">◆ both A and B (상관접속사)</span> <span class="gm-ex">▶ both memorability and persuasiveness perspectives</span> <span class="gm-pt">★ "A와 B 둘 다"; 동등한 두 명사 병렬, 동사는 복수 일치 — 어법 빈출</span></div>
+<div class="grammar-item"><span class="gm-name">◆ 대시(—)를 활용한 부연 첨가</span> <span class="gm-ex">▶ between facts and anecdotes — or even facts and other facts</span> <span class="gm-pt">★ 앞 내용에 추가 정보를 덧붙이는 부연 — "심지어 ~조차도" 강조 의미</span></div>
+</div>
+</div>
+
+<!-- 문장 2 -->
+<div class="sentence-block">
+<span class="sent-num">②</span>
+<div class="eng-box">The real clash is actually between stories: the predominant incumbent and a new challenger.</div>
+<div class="slash">The real clash / is actually / between stories: / the predominant incumbent / and a new challenger.</div>
+<div class="literal">진짜 충돌은 / 실제로 / 이야기들 사이에 있다 / 즉 지배적인 기존의 것과 / 새로운 도전자 사이의</div>
+<div class="grammar-list">
+<div class="grammar-item"><span class="gm-name">◆ 콜론(:) 부연·설명</span> <span class="gm-ex">▶ between stories : the predominant incumbent and a new challenger</span> <span class="gm-pt">★ 콜론 뒤에 stories의 구체적 내용 제시; "즉, ~" 부연·재진술 — 글 구조 출제</span></div>
+<div class="grammar-item"><span class="gm-name">◆ 동격 명사구 (A and B 형태)</span> <span class="gm-ex">▶ stories = [the predominant incumbent] and [a new challenger]</span> <span class="gm-pt">★ stories와 동격으로 두 개의 명사구가 and로 병렬; 글의 핵심 비유 구조</span></div>
+<div class="grammar-item"><span class="gm-name">◆ incumbent vs challenger 어휘</span> <span class="gm-ex">▶ incumbent = 현직자/기존의 것 ↔ challenger = 도전자</span> <span class="gm-pt">★ 정치·경제 분야 빈출 어휘; 본문에서는 "기존 이야기 vs 새 이야기"의 비유로 사용</span></div>
+</div>
+</div>
+
+<!-- 문장 3 -->
+<div class="sentence-block">
+<span class="sent-num">③</span>
+<div class="eng-box">As storytelling creatures, we routinely form narratives to help us understand the world around us.</div>
+<div class="slash">As storytelling creatures, / we routinely form narratives / to help us understand / the world around us.</div>
+<div class="literal">이야기를 하는 생물체로서 / 우리는 일상적으로 이야기를 형성한다 / 우리가 이해하도록 돕기 위해 / 우리 주변의 세계를</div>
+<div class="grammar-list">
+<div class="grammar-item"><span class="gm-name">◆ 전치사 As (~로서, 자격·신분)</span> <span class="gm-ex">▶ As storytelling creatures, we ~</span> <span class="gm-pt">★ 자격의 As + 명사; 양보의 As와 구분 — 의미상 "이야기를 하는 존재로서"</span></div>
+<div class="grammar-item"><span class="gm-name">◆ help + O + 동사원형 (5형식)</span> <span class="gm-ex">▶ to help us [understand the world]</span> <span class="gm-pt">★ help는 목적격 보어로 원형부정사 또는 to부정사 모두 가능 — 어법 빈출</span></div>
+<div class="grammar-item"><span class="gm-name">◆ 형용사구 후치수식</span> <span class="gm-ex">▶ the world [around us] — world를 수식</span> <span class="gm-pt">★ 전치사구 around us가 명사 the world를 뒤에서 수식; 후치수식 구조</span></div>
+</div>
+</div>
+
+<!-- 문장 4 -->
+<div class="sentence-block">
+<span class="sent-num">④</span>
+<div class="eng-box">When we experience different events or encounter various facts, our minds seek to make sense of them by forming stories around them.</div>
+<div class="slash">When we experience different events / or encounter various facts, / our minds seek / to make sense of them / by forming stories / around them.</div>
+<div class="literal">우리가 다양한 사건을 경험할 때 / 또는 다양한 사실을 마주할 때 / 우리의 마음은 추구한다 / 그것들을 이해하기를 / 이야기를 형성함으로써 / 그것들을 둘러싸는</div>
+<div class="grammar-list">
+<div class="grammar-item"><span class="gm-name">◆ when절 내부 동사 두 개 병렬 (or)</span> <span class="gm-ex">▶ When we [experience different events] or [encounter various facts]</span> <span class="gm-pt">★ 두 개의 동사구가 or로 병렬 연결; 시제·형태 일치 어법 출제</span></div>
+<div class="grammar-item"><span class="gm-name">◆ seek + to부정사</span> <span class="gm-ex">▶ seek to make sense of them</span> <span class="gm-pt">★ seek은 to부정사를 목적어로 취함; "~하려고 (노력)하다" — try to V와 동의</span></div>
+<div class="grammar-item"><span class="gm-name">◆ make sense of (관용 표현)</span> <span class="gm-ex">▶ "~을 이해하다, 의미를 파악하다"</span> <span class="gm-pt">★ understand / comprehend와 동의어; 어휘 빈출 표현</span></div>
+<div class="grammar-item"><span class="gm-name">◆ by + 동명사 (수단·방법)</span> <span class="gm-ex">▶ by forming stories around them</span> <span class="gm-pt">★ "~함으로써" — 전치사 by 뒤에는 동명사; "이야기를 형성함으로써" 수단 표현</span></div>
+</div>
+</div>
+
+<!-- 문장 5 -->
+<div class="sentence-block">
+<span class="sent-num">⑤</span>
+<div class="eng-box">For example, if you have had some bad experiences with graduates from a particular university, you may create a negative narrative in your mind about people who went to that school.</div>
+<div class="slash">For example, / if you have had / some bad experiences / with graduates / from a particular university, / you may create / a negative narrative / in your mind / about people / who went to that school.</div>
+<div class="literal">예를 들어 / 만약 당신이 가진 적이 있다면 / 몇 가지 좋지 못한 경험을 / 졸업생들과 / 특정 대학의 / 당신은 만들지도 모른다 / 부정적인 이야기를 / 당신의 마음속에 / 사람들에 대한 / 그 학교에 다녔던</div>
+<div class="grammar-list">
+<div class="grammar-item"><span class="gm-name">◆ 직설법 조건절 + 현재완료 (경험)</span> <span class="gm-ex">▶ if you have had some bad experiences ~</span> <span class="gm-pt">★ if + 현재완료 = 과거부터 현재까지의 경험을 조건으로 제시; 가정법 과거완료와 구분</span></div>
+<div class="grammar-item"><span class="gm-name">◆ 관계대명사 who (주격, 선행사=people)</span> <span class="gm-ex">▶ people [who went to that school]</span> <span class="gm-pt">★ 선행사가 사람일 때 주격 관계대명사 who; that 사용도 가능 — 어법 빈출</span></div>
+<div class="grammar-item"><span class="gm-name">◆ create A about B (~에 대한 A를 만들다)</span> <span class="gm-ex">▶ create a negative narrative about people</span> <span class="gm-pt">★ narrative + about + 대상; "~에 관한 이야기/내러티브" 어휘 구조</span></div>
+</div>
+</div>
+
+<!-- 문장 6 -->
+<div class="sentence-block">
+<span class="sent-num">⑥</span>
+<div class="eng-box">Suddenly, you judge everyone from the university by what you've experienced on just a few unfortunate occasions.</div>
+<div class="slash">Suddenly, / you judge everyone / from the university / by what you've experienced / on just a few unfortunate occasions.</div>
+<div class="literal">갑자기 / 당신은 모든 사람을 판단한다 / 그 대학 출신의 / 당신이 경험한 것에 의해 / 단 몇 번의 불운한 경우에</div>
+<div class="grammar-list">
+<div class="grammar-item"><span class="gm-name">◆ 관계대명사 what (선행사 포함)</span> <span class="gm-ex">▶ by [what you've experienced] — 전치사 by의 목적어</span> <span class="gm-pt">★ what = the thing(s) that; 명사절을 이끌고 절 안에서 목적어 역할 — 어법 출제 단골</span></div>
+<div class="grammar-item"><span class="gm-name">◆ judge A by B (B에 의해 A를 판단하다)</span> <span class="gm-ex">▶ judge everyone by what you've experienced</span> <span class="gm-pt">★ "~에 의해/~로써 판단하다" — 전치사 by가 판단의 기준 제시</span></div>
+<div class="grammar-item"><span class="gm-name">◆ on + 복수 occasions (특정 경우들에)</span> <span class="gm-ex">▶ on just a few unfortunate occasions</span> <span class="gm-pt">★ on the occasion of (~의 경우에); a few + 가산 복수명사 어법 출제</span></div>
+</div>
+</div>
+
+<!-- 문장 7 -->
+<div class="sentence-block">
+<span class="sent-num">⑦</span>
+<div class="eng-box">Sometimes these internal narratives we form not only shape our beliefs and opinions but also become deeply rooted in our identity.</div>
+<div class="slash">Sometimes / these internal narratives / we form / not only shape / our beliefs and opinions / but also become deeply rooted / in our identity.</div>
+<div class="literal">때때로 / 이러한 내부의 이야기들은 / 우리가 형성하는 / ~을 형성할 뿐만 아니라 / 우리의 신념과 의견을 / 또한 깊이 뿌리내리게 된다 / 우리의 정체성 속에</div>
+<div class="grammar-list">
+<div class="grammar-item"><span class="gm-name">◆ 목적격 관계대명사 생략</span> <span class="gm-ex">▶ these narratives [(that) we form] not only shape ~</span> <span class="gm-pt">★ narratives 다음에 목적격 관계대명사 that/which 생략; 본동사는 shape — 어법 빈출</span></div>
+<div class="grammar-item"><span class="gm-name">◆ not only A but also B (상관접속사)</span> <span class="gm-ex">▶ not only [shape ~] but also [become deeply rooted ~]</span> <span class="gm-pt">★ A와 B에 동사구 병렬; 형태·시제 일치 어법 출제 — A에 강세, B에 핵심 메시지</span></div>
+<div class="grammar-item"><span class="gm-name">◆ become + 분사형용사 (상태 변화)</span> <span class="gm-ex">▶ become deeply rooted in ~</span> <span class="gm-pt">★ "~에 깊이 뿌리박히게 되다"; rooted는 과거분사 → 수동·완료 의미; deeply가 강조 부사</span></div>
+</div>
+</div>
+
+<!-- 문장 8 -->
+<div class="sentence-block">
+<span class="sent-num">⑧</span>
+<div class="eng-box">For example, the narratives you have formed around gun control or climate change are most likely related with your political ideology — who you are as an individual.</div>
+<div class="slash">For example, / the narratives / you have formed / around gun control or climate change / are most likely related / with your political ideology / — who you are / as an individual.</div>
+<div class="literal">예를 들어 / 그 이야기들은 / 당신이 형성한 / 총기 규제나 기후 변화에 대해 / 매우 관련이 있을 가능성이 크다 / 당신의 정치적 이념과 / 즉 당신이 누구인지 / 한 개인으로서</div>
+<div class="grammar-list">
+<div class="grammar-item"><span class="gm-name">◆ 목적격 관계대명사 생략 + 현재완료</span> <span class="gm-ex">▶ the narratives [(that) you have formed] are ~</span> <span class="gm-pt">★ narratives 뒤 that 생략; 현재완료 have formed = 과거부터 현재까지 형성해 온 — 본동사는 are</span></div>
+<div class="grammar-item"><span class="gm-name">◆ be likely + to V / be ~ likely (강조 부사)</span> <span class="gm-ex">▶ are most likely related with ~</span> <span class="gm-pt">★ most likely = "매우 ~할 가능성이 큰"; very probably와 동의 부사구</span></div>
+<div class="grammar-item"><span class="gm-name">◆ 대시(—) + 명사절 (동격·재진술)</span> <span class="gm-ex">▶ your political ideology — [who you are as an individual]</span> <span class="gm-pt">★ 대시 뒤 명사절(who ~)이 political ideology를 부연 설명; "즉, ~"의 동격 — 글 구조 핵심</span></div>
+<div class="grammar-item"><span class="gm-name">◆ related to vs related with</span> <span class="gm-ex">▶ related with your political ideology</span> <span class="gm-pt">★ 표준은 related to가 더 일반적이지만 본문은 with 사용 — 의미상 "~와 관련된" 동일; 어법 비교 출제 가능</span></div>
+</div>
+</div>
+
+</div>
+</div>
+
+<!-- ③ 핵심단어·표현 -->
+<div class="tab-content" id="p1-words">
+<div class="card">
+<h3>Key Vocabulary</h3>
+<div class="sub">수능·내신 빈출 어휘 및 핵심 표현</div>
+<div class="word-grid">
+<div class="word-row"><div class="word-en">dominate</div><div class="word-ko">압도하다, 지배하다</div><div class="word-pos">v.</div><div class="word-deriv">dominance (n.), dominant (adj.)</div></div>
+<div class="word-row"><div class="word-en">statistics</div><div class="word-ko">통계, 통계 수치</div><div class="word-pos">n.</div><div class="word-deriv">statistical (adj.), statistician (n.)</div></div>
+<div class="word-row"><div class="word-en">memorability</div><div class="word-ko">기억 용이성, 기억에 남는 정도</div><div class="word-pos">n.</div><div class="word-deriv">memorable (adj.), memorize (v.)</div></div>
+<div class="word-row"><div class="word-en">persuasiveness</div><div class="word-ko">설득력</div><div class="word-pos">n.</div><div class="word-deriv">persuade (v.), persuasive (adj.)</div></div>
+<div class="word-row"><div class="word-en">perspective</div><div class="word-ko">관점, 시각</div><div class="word-pos">n.</div><div class="word-deriv">—</div></div>
+<div class="word-row"><div class="word-en">anecdote</div><div class="word-ko">일화, 짧은 이야기</div><div class="word-pos">n.</div><div class="word-deriv">anecdotal (adj.)</div></div>
+<div class="word-row"><div class="word-en">clash</div><div class="word-ko">충돌, 격돌</div><div class="word-pos">n./v.</div><div class="word-deriv">clashing (adj.)</div></div>
+<div class="word-row"><div class="word-en">predominant</div><div class="word-ko">지배적인, 우세한</div><div class="word-pos">adj.</div><div class="word-deriv">predominantly (adv.), predominate (v.)</div></div>
+<div class="word-row"><div class="word-en">incumbent</div><div class="word-ko">기존의 (것), 현직자</div><div class="word-pos">n./adj.</div><div class="word-deriv">incumbency (n.)</div></div>
+<div class="word-row"><div class="word-en">challenger</div><div class="word-ko">도전자</div><div class="word-pos">n.</div><div class="word-deriv">challenge (v./n.)</div></div>
+<div class="word-row"><div class="word-en">narrative</div><div class="word-ko">이야기, 서사</div><div class="word-pos">n.</div><div class="word-deriv">narrate (v.), narration (n.)</div></div>
+<div class="word-row"><div class="word-en">routinely</div><div class="word-ko">일상적으로, 정기적으로</div><div class="word-pos">adv.</div><div class="word-deriv">routine (n./adj.)</div></div>
+<div class="word-row"><div class="word-en">encounter</div><div class="word-ko">마주치다, 우연히 만나다</div><div class="word-pos">v./n.</div><div class="word-deriv">—</div></div>
+<div class="word-row"><div class="word-en">make sense of</div><div class="word-ko">~을 이해하다</div><div class="word-pos">v.phr.</div><div class="word-deriv">—</div></div>
+<div class="word-row"><div class="word-en">graduate</div><div class="word-ko">졸업생 / 졸업하다</div><div class="word-pos">n./v.</div><div class="word-deriv">graduation (n.)</div></div>
+<div class="word-row"><div class="word-en">judge A by B</div><div class="word-ko">B에 의해 A를 판단하다</div><div class="word-pos">v.phr.</div><div class="word-deriv">judgment (n.)</div></div>
+<div class="word-row"><div class="word-en">unfortunate</div><div class="word-ko">불운한, 유감스러운</div><div class="word-pos">adj.</div><div class="word-deriv">unfortunately (adv.), fortune (n.)</div></div>
+<div class="word-row"><div class="word-en">deeply rooted</div><div class="word-ko">깊이 뿌리내린</div><div class="word-pos">adj.phr.</div><div class="word-deriv">root (n./v.)</div></div>
+<div class="word-row"><div class="word-en">identity</div><div class="word-ko">정체성</div><div class="word-pos">n.</div><div class="word-deriv">identify (v.), identification (n.)</div></div>
+<div class="word-row"><div class="word-en">ideology</div><div class="word-ko">이념, 사상</div><div class="word-pos">n.</div><div class="word-deriv">ideological (adj.)</div></div>
+</div>
+</div>
+</div>
+
+<!-- ④ 전문해석 -->
+<div class="tab-content" id="p1-trans">
+<div class="card">
+<h3>Translation</h3>
+<div class="sub">자연스러운 한국어 의역</div>
+<div class="translation">
+이야기는 기억 용이성과 설득력 두 가지 관점에서 모두 통계를 분명히 압도하지만, 그렇다고 그것이 사실과 일화 사이의 — 또는 심지어 사실과 다른 사실 사이의 — 싸움인 경우는 드물다. 진짜 충돌은 사실 이야기들 사이에서, 즉 지배적인 기존의 이야기와 새로운 도전자 이야기 사이에서 일어난다. 우리는 이야기를 하는 존재로서, 우리 주변의 세상을 이해하기 위해 일상적으로 이야기를 만들어낸다. 우리가 다양한 사건을 경험하거나 여러 사실을 마주할 때, 우리의 마음은 그것들을 둘러싼 이야기를 형성함으로써 그것을 이해하려 한다. 예를 들어 특정 대학의 졸업생들과 좋지 못한 경험을 몇 번 했다면, 당신은 마음속에서 그 학교를 다닌 사람들에 대한 부정적인 이야기를 만들어낼 수 있다. 갑자기 당신은 단 몇 번의 불운한 경험을 토대로 그 대학 출신 모두를 판단하게 된다. 때때로 우리가 만들어내는 이러한 내면의 이야기들은 우리의 신념과 의견을 형성할 뿐만 아니라 우리의 정체성에 깊이 뿌리내리게 된다. 예를 들어 총기 규제나 기후 변화에 대해 당신이 형성한 이야기는 당신의 정치적 이념 — 즉, 한 개인으로서 당신이 누구인가 — 과 매우 밀접하게 관련되어 있을 가능성이 크다.
+</div>
+</div>
+</div>
+
+<!-- ⑤ 주제·요지 -->
+<div class="tab-content" id="p1-theme">
+<div class="card">
+<h3>Theme &amp; Main Idea</h3>
+<div class="sub">주제 · 요지 · 글의 구조</div>
+
+<div class="theme-box">
+<div class="theme-label">TOPIC 주제</div>
+<div class="theme-content">사실보다 이야기가 지배적이며, 진짜 충돌은 기존 이야기와 새 이야기 사이에서 일어난다</div>
+</div>
+
+<div class="theme-box">
+<div class="theme-label">MAIN IDEA 요지</div>
+<div class="theme-content">인간은 이야기를 만드는 존재로서 세상을 이해하기 위해 끊임없이 내면의 이야기를 형성하며, 이 이야기는 신념과 의견을 넘어 정체성에까지 깊이 뿌리내려 정치적 이념과도 직결된다.</div>
+</div>
+
+<div class="theme-box">
+<div class="theme-label">STRUCTURE 구조 흐름</div>
+<div class="structure-flow">
+<div class="flow-step"><span class="step-num">① 도입</span>이야기가 통계를 압도 — 진짜 싸움은 이야기 vs 이야기</div>
+<div class="flow-step"><span class="step-num">② 일반화</span>인간은 이야기를 만드는 존재 — 세상 이해를 위해 내러티브 형성</div>
+<div class="flow-step"><span class="step-num">③ 구체 사례</span>특정 대학 출신과의 나쁜 경험 → 학교 전체에 대한 부정적 내러티브</div>
+<div class="flow-step"><span class="step-num">④ 결론·심화</span>내면의 이야기는 정체성·정치 이념의 뿌리가 됨 (총기·기후 변화 예시)</div>
+</div>
+</div>
+</div>
+</div>
+
+<!-- ⑥ 배경지식 -->
+<div class="tab-content" id="p1-bg">
+<div class="card">
+<h3>Background Knowledge</h3>
+<div class="sub">지문 이해를 돕는 배경 지식</div>
+<div class="background">
+<h4>1. 인간은 'Homo Narrans' — 이야기하는 존재</h4>
+<p>커뮤니케이션 학자 <strong>Walter Fisher(1984)</strong>는 인간을 "이야기하는 존재(Homo Narrans)"로 정의했다. 통계나 논리적 추론보다 <strong>서사(narrative)</strong>가 더 강력한 설득 도구임을 강조한 이 'Narrative Paradigm' 이론에 따르면, 사람들은 이야기의 일관성(narrative coherence)과 진실성(narrative fidelity)에 따라 정보를 받아들인다. 본문이 말하는 "이야기가 통계를 압도한다"는 주장의 학문적 근거다.</p>
+
+<h4>2. Identifiable Victim Effect — 통계보다 한 명의 이야기</h4>
+<p>심리학자 <strong>Paul Slovic</strong>의 연구에 따르면, 사람들은 <strong>"100만 명이 굶주리고 있다"</strong>는 통계보다 <strong>"굶주리는 한 아이 로키아의 이야기"</strong>에 더 큰 공감과 기부 반응을 보인다. 이를 'Identifiable Victim Effect(식별 가능한 피해자 효과)'라 한다. 본문이 말하는 "memorability와 persuasiveness에서 이야기의 우위"가 실증적으로 증명된 셈이다.</p>
+
+<h4>3. Confirmation Bias — 기존 내러티브의 힘</h4>
+<p>한 번 형성된 내러티브는 쉽게 바뀌지 않는다. <strong>확증 편향(confirmation bias)</strong> 때문에 사람들은 자신의 기존 이야기를 뒷받침하는 정보만 받아들이고 반박하는 정보는 거부한다. 본문이 강조한 "incumbent vs challenger" 구도가 바로 이 현상이다. 새 도전자 이야기가 들어와도 기존 지배적 이야기를 이기기는 매우 어렵다.</p>
+
+<h4>4. Narrative Identity — 정체성으로서의 이야기</h4>
+<p>심리학자 <strong>Dan McAdams</strong>는 <strong>"내러티브 정체성(Narrative Identity)"</strong> 이론을 제시했다. 인간은 자신의 경험을 일관된 이야기로 엮어 정체성을 구성하며, 그 안에는 정치적·도덕적 신념이 녹아든다. 본문이 말하듯 "총기 규제나 기후 변화에 대한 내러티브"가 정치 이념과 직결되는 이유는, 우리에게 그 주제에 대한 의견이 <strong>단순한 정보가 아닌 자아의 일부</strong>이기 때문이다.</p>
+</div>
+</div>
+</div>
+
+<!-- ⑦ 변형문제 -->
+<div class="tab-content" id="p1-quiz">
+<div class="card">
+<h3>Practice Questions</h3>
+<div class="sub">5지선다 인터랙티브 + 서술형 2문항 (답 직접 작성)</div>
+
+<!-- Q1 주제추론 -->
+<div class="quiz-block">
+<div class="quiz-q"><span class="qtype">주제추론</span>1. 윗글의 주제로 가장 적절한 것은?</div>
+<ul class="quiz-opts" id="q1-1">
+<li onclick="check(1,1,1,false)"><span class="opt-num">①</span> 통계가 일화보다 설득력을 가지는 이유</li>
+<li onclick="check(1,1,2,true)"><span class="opt-num">②</span> 내러티브가 신념과 정체성을 형성하는 방식</li>
+<li onclick="check(1,1,3,false)"><span class="opt-num">③</span> 대학 졸업생을 객관적으로 평가하는 기준</li>
+<li onclick="check(1,1,4,false)"><span class="opt-num">④</span> 총기 규제와 기후 변화의 정치적 쟁점</li>
+<li onclick="check(1,1,5,false)"><span class="opt-num">⑤</span> 인간의 기억력 향상을 위한 학습 전략</li>
+</ul>
+<div class="quiz-fb" id="fb-q1-1"></div>
+<button class="reset-btn" onclick="resetQuiz(1,1)">↺ 다시 풀기</button>
+</div>
+
+<!-- Q2 빈칸추론 -->
+<div class="quiz-block">
+<div class="quiz-q"><span class="qtype">빈칸추론</span>2. 다음 빈칸에 들어갈 말로 가장 적절한 것은?</div>
+<div class="quiz-passage">While stories clearly dominate statistics from both memorability and persuasiveness perspectives, it's rarely a battle between facts and anecdotes — or even facts and other facts. The real clash is actually ____________: the predominant incumbent and a new challenger.</div>
+<ul class="quiz-opts" id="q1-2">
+<li onclick="check(1,2,1,false)"><span class="opt-num">①</span> between numbers and emotions</li>
+<li onclick="check(1,2,2,true)"><span class="opt-num">②</span> between stories</li>
+<li onclick="check(1,2,3,false)"><span class="opt-num">③</span> within a single fact</li>
+<li onclick="check(1,2,4,false)"><span class="opt-num">④</span> across cultures</li>
+<li onclick="check(1,2,5,false)"><span class="opt-num">⑤</span> beyond memory</li>
+</ul>
+<div class="quiz-fb" id="fb-q1-2"></div>
+<button class="reset-btn" onclick="resetQuiz(1,2)">↺ 다시 풀기</button>
+</div>
+
+<!-- Q3 어법 -->
+<div class="quiz-block">
+<div class="quiz-q"><span class="qtype">어법</span>3. 다음 중 어법상 어색한 것은?</div>
+<div class="quiz-passage">As storytelling creatures, we ①routinely form narratives to help us ②understand the world around us. When we experience different events or encounter various facts, our minds seek ③to make sense of them by ④form stories around them. … Sometimes these internal narratives we form not only shape our beliefs and opinions but also ⑤become deeply rooted in our identity.</div>
+<ul class="quiz-opts" id="q1-3">
+<li onclick="check(1,3,1,false)"><span class="opt-num">①</span> routinely</li>
+<li onclick="check(1,3,2,false)"><span class="opt-num">②</span> understand</li>
+<li onclick="check(1,3,3,false)"><span class="opt-num">③</span> to make</li>
+<li onclick="check(1,3,4,true)"><span class="opt-num">④</span> form → forming</li>
+<li onclick="check(1,3,5,false)"><span class="opt-num">⑤</span> become</li>
+</ul>
+<div class="quiz-fb" id="fb-q1-3"></div>
+<button class="reset-btn" onclick="resetQuiz(1,3)">↺ 다시 풀기</button>
+</div>
+
+<!-- Q4 내용불일치 -->
+<div class="quiz-block">
+<div class="quiz-q"><span class="qtype">내용불일치</span>4. 윗글의 내용과 일치하지 <u>않는</u> 것은?</div>
+<ul class="quiz-opts" id="q1-4">
+<li onclick="check(1,4,1,false)"><span class="opt-num">①</span> 이야기는 기억 용이성과 설득력 측면에서 통계를 분명히 압도한다.</li>
+<li onclick="check(1,4,2,false)"><span class="opt-num">②</span> 실제 충돌은 사실과 일화 사이가 아니라 이야기들 사이에서 일어난다.</li>
+<li onclick="check(1,4,3,false)"><span class="opt-num">③</span> 인간은 세상을 이해하기 위해 일상적으로 이야기를 형성한다.</li>
+<li onclick="check(1,4,4,true)"><span class="opt-num">④</span> 내면의 이야기는 우리의 신념에만 영향을 미치고 정체성과는 무관하다.</li>
+<li onclick="check(1,4,5,false)"><span class="opt-num">⑤</span> 총기 규제·기후 변화에 대한 내러티브는 정치 이념과 관련될 가능성이 크다.</li>
+</ul>
+<div class="quiz-fb" id="fb-q1-4"></div>
+<button class="reset-btn" onclick="resetQuiz(1,4)">↺ 다시 풀기</button>
+</div>
+
+<!-- Q5 글의순서 -->
+<div class="quiz-block">
+<div class="quiz-q"><span class="qtype">글의순서</span>5. 주어진 글 다음에 이어질 글의 순서로 가장 적절한 것은?</div>
+<div class="quiz-passage">
+<strong>[주어진 글]</strong> While stories clearly dominate statistics from both memorability and persuasiveness perspectives, the real clash is actually between stories: the predominant incumbent and a new challenger.<br><br>
+<strong>(A)</strong> For example, if you have had some bad experiences with graduates from a particular university, you may create a negative narrative in your mind about people who went to that school. Suddenly, you judge everyone from the university by what you've experienced on just a few unfortunate occasions.<br>
+<strong>(B)</strong> As storytelling creatures, we routinely form narratives to help us understand the world around us. When we experience different events or encounter various facts, our minds seek to make sense of them by forming stories around them.<br>
+<strong>(C)</strong> Sometimes these internal narratives we form not only shape our beliefs and opinions but also become deeply rooted in our identity. For example, the narratives you have formed around gun control or climate change are most likely related with your political ideology.
+</div>
+<ul class="quiz-opts" id="q1-5">
+<li onclick="check(1,5,1,false)"><span class="opt-num">①</span> (A) - (B) - (C)</li>
+<li onclick="check(1,5,2,false)"><span class="opt-num">②</span> (A) - (C) - (B)</li>
+<li onclick="check(1,5,3,true)"><span class="opt-num">③</span> (B) - (A) - (C)</li>
+<li onclick="check(1,5,4,false)"><span class="opt-num">④</span> (B) - (C) - (A)</li>
+<li onclick="check(1,5,5,false)"><span class="opt-num">⑤</span> (C) - (B) - (A)</li>
+</ul>
+<div class="quiz-fb" id="fb-q1-5"></div>
+<button class="reset-btn" onclick="resetQuiz(1,5)">↺ 다시 풀기</button>
+</div>
+
+<!-- 서술형 1 -->
+<div class="essay-block">
+<div class="essay-q">[서술형 1] 다음은 윗글의 핵심을 요약한 문장이다. 빈칸 (A), (B)에 들어갈 단어를 본문에서 찾아 쓰시오.</div>
+<div class="essay-cond">조건: 본문의 단어를 그대로 활용 · 각 한 단어</div>
+<div class="quiz-passage">Because humans are <strong>(A) __________</strong> creatures, the internal narratives we build to understand events not only shape our beliefs and opinions but also become deeply rooted in our <strong>(B) __________</strong>.</div>
+<textarea class="essay-area" placeholder="(A): &#10;(B): "></textarea>
+<button class="essay-toggle" onclick="toggleAns(1,1)">모범답안 보기 ▼</button>
+<div class="essay-ans" id="ans1-1">
+<strong>(A)</strong> storytelling &nbsp;|&nbsp; <strong>(B)</strong> identity<br>
+<strong>해설:</strong> 본문 ③번 문장 "As <em>storytelling</em> creatures, we routinely form narratives ~"와 ⑦번 문장 "become deeply rooted in our <em>identity</em>"에서 핵심 단어를 추출한다.
+</div>
+</div>
+
+<!-- 서술형 2 -->
+<div class="essay-block">
+<div class="essay-q">[서술형 2] 글쓴이가 말하는 '진짜 충돌(real clash)'이 사실과 일화 사이가 아니라 어디에서 일어나는지, 본문 근거를 들어 영어 완전한 문장으로 서술하시오.</div>
+<div class="essay-cond">조건: 완전한 영어 문장 · 30 단어 내외 · "incumbent"와 "challenger" 두 단어 포함</div>
+<textarea class="essay-area" placeholder="여기에 답안을 작성하세요..."></textarea>
+<button class="essay-toggle" onclick="toggleAns(1,2)">모범답안 보기 ▼</button>
+<div class="essay-ans" id="ans1-2">
+<strong>모범답안:</strong> The real clash does not occur between facts and anecdotes, but between two competing stories — a predominant incumbent narrative that already shapes our minds and a new challenger story trying to replace it.<br><br>
+<strong>해설:</strong> 본문 ①·②번 문장의 핵심 — "사실 vs 일화 구도가 아니라, 지배적인 기존 이야기(incumbent)와 새로운 도전자 이야기(challenger) 사이의 충돌"을 재구성한 답안. 두 키워드를 모두 포함하고 대조 구조를 살려야 함.
+</div>
+</div>
+
+</div>
+</div>
+
+</div>
+<!-- ============ 지문 1 끝 ============ -->
+
+<!-- ============ 지문 2: Deep Work vs Shallow Work ============ -->
+<div class="passage-block" id="p2">
+
+<div class="tabs">
+  <button class="tab active" onclick="showTab(2,'full')">① 전문</button>
+  <button class="tab" onclick="showTab(2,'analysis')">② 문장분석</button>
+  <button class="tab" onclick="showTab(2,'words')">③ 핵심단어·표현</button>
+  <button class="tab" onclick="showTab(2,'trans')">④ 전문해석</button>
+  <button class="tab" onclick="showTab(2,'theme')">⑤ 주제·요지</button>
+  <button class="tab" onclick="showTab(2,'bg')">⑥ 배경지식</button>
+  <button class="tab" onclick="showTab(2,'quiz')">⑦ 변형문제</button>
+</div>
+
+<!-- ① 전문 -->
+<div class="tab-content active" id="p2-full">
+<div class="card">
+<h3>Deep Work vs Shallow Work</h3>
+<div class="sub">깊은 몰입의 작업과 얕은 작업 — 가치 창출의 차이</div>
+<div class="full-text">
+Deep work is when you perform an activity with deep concentration that pushes your cognitive capabilities, and by doing so create new value and improve your skills. These efforts are hard to replicate; and to be able to do deep work, we need a distraction-free environment. For many people though, we spend far too much time on the other end of the scale, doing what is referred to as shallow work. This style of working is not cognitively demanding but is rather an execution of logical-type tasks that rarely create new value (although they may still be important). We often perform these tasks while we are distracted. Shallow work has its place, both because routine-type tasks need to be done and because we cannot spend our entire time doing deep work. The problem with too much shallow work is that we feel busy, maybe even stressed, but we rarely see any output reflecting our experienced effort.
+</div>
+</div>
+</div>
+
+<!-- ② 문장분석 -->
+<div class="tab-content" id="p2-analysis">
+<div class="card">
+<h3>Sentence Analysis</h3>
+<div class="sub">문장별 정밀 분석 · 직독직해 · 출제포인트</div>
+
+<div class="full-text-box">
+Deep work is when you perform an activity with deep concentration that pushes your cognitive capabilities, and by doing so create new value and improve your skills. These efforts are hard to replicate; and to be able to do deep work, we need a distraction-free environment. For many people though, we spend far too much time on the other end of the scale, doing what is referred to as shallow work. This style of working is not cognitively demanding but is rather an execution of logical-type tasks that rarely create new value (although they may still be important). We often perform these tasks while we are distracted. Shallow work has its place, both because routine-type tasks need to be done and because we cannot spend our entire time doing deep work. The problem with too much shallow work is that we feel busy, maybe even stressed, but we rarely see any output reflecting our experienced effort.
+</div>
+
+<!-- 문장 1 -->
+<div class="sentence-block">
+<span class="sent-num">①</span>
+<div class="eng-box">Deep work is when you perform an activity with deep concentration that pushes your cognitive capabilities, and by doing so create new value and improve your skills.</div>
+<div class="slash">Deep work is / when you perform an activity / with deep concentration / that pushes your cognitive capabilities, / and by doing so / create new value / and improve your skills.</div>
+<div class="literal">깊은 작업이란 ~이다 / 당신이 활동을 수행할 때 / 깊은 집중으로 / 당신의 인지 능력을 밀어붙이는 / 그리고 그렇게 함으로써 / 새로운 가치를 창출한다 / 그리고 자신의 기술을 향상시킨다</div>
+<div class="grammar-list">
+<div class="grammar-item"><span class="gm-name">◆ 정의의 be when 구문</span> <span class="gm-ex">▶ Deep work is [when you perform ~]</span> <span class="gm-pt">★ "~란 ~할 때이다" — 정의를 내릴 때 사용; 엄격한 문법상 be is 뒤에 명사가 와야 하지만 회화·설명문에서 빈번 사용</span></div>
+<div class="grammar-item"><span class="gm-name">◆ 관계대명사 that (주격, 선행사=concentration)</span> <span class="gm-ex">▶ concentration [that pushes your cognitive capabilities]</span> <span class="gm-pt">★ 선행사 deep concentration을 수식; 단수 → pushes 수일치 — 어법 출제</span></div>
+<div class="grammar-item"><span class="gm-name">◆ by + 동명사 (수단·방법)</span> <span class="gm-ex">▶ by doing so → "그렇게 함으로써"</span> <span class="gm-pt">★ by + V-ing = "~함으로써"; doing so가 앞의 행위 전체를 받음 — 영작 빈출</span></div>
+<div class="grammar-item"><span class="gm-name">◆ 동사 두 개 병렬 (and로 연결)</span> <span class="gm-ex">▶ [create new value] and [improve your skills]</span> <span class="gm-pt">★ by doing so 뒤에 두 동사가 and로 병렬; 주어는 you (생략), 형태 일치 어법 출제</span></div>
+</div>
+</div>
+
+<!-- 문장 2 -->
+<div class="sentence-block">
+<span class="sent-num">②</span>
+<div class="eng-box">These efforts are hard to replicate; and to be able to do deep work, we need a distraction-free environment.</div>
+<div class="slash">These efforts / are hard to replicate; / and to be able to do deep work, / we need / a distraction-free environment.</div>
+<div class="literal">이러한 노력들은 / 복제하기 어렵다 / 그리고 깊은 작업을 할 수 있기 위해서는 / 우리는 필요하다 / 방해받지 않는 환경이</div>
+<div class="grammar-list">
+<div class="grammar-item"><span class="gm-name">◆ tough 구문: be + 형용사 + to부정사</span> <span class="gm-ex">▶ are hard to replicate</span> <span class="gm-pt">★ "복제하기 어렵다" — to부정사의 의미상 목적어 = 주어; easy/difficult/hard 등에 사용</span></div>
+<div class="grammar-item"><span class="gm-name">◆ to부정사의 부사적 용법 (목적)</span> <span class="gm-ex">▶ to be able to do deep work, we need ~</span> <span class="gm-pt">★ "~할 수 있기 위해" 목적의 to부정사; in order to / so as to로 환언 가능</span></div>
+<div class="grammar-item"><span class="gm-name">◆ 복합형용사 (-free)</span> <span class="gm-ex">▶ a distraction-free environment = "방해 없는 환경"</span> <span class="gm-pt">★ 명사 + -free = "~이 없는"; sugar-free, smoke-free 동일 패턴 — 어휘 빈출</span></div>
+</div>
+</div>
+
+<!-- 문장 3 -->
+<div class="sentence-block">
+<span class="sent-num">③</span>
+<div class="eng-box">For many people though, we spend far too much time on the other end of the scale, doing what is referred to as shallow work.</div>
+<div class="slash">For many people / though, / we spend far too much time / on the other end of the scale, / doing / what is referred to as shallow work.</div>
+<div class="literal">많은 사람들에게 / 그러나 / 우리는 너무 많은 시간을 보낸다 / 척도의 반대쪽 끝에서 / ~을 하면서 / 얕은 작업이라고 일컬어지는 것</div>
+<div class="grammar-list">
+<div class="grammar-item"><span class="gm-name">◆ 삽입 부사 though (그러나)</span> <span class="gm-ex">▶ For many people though, ~</span> <span class="gm-pt">★ however 의미의 삽입어; 문장 중간/끝에 위치 가능 — 어순 어법 출제</span></div>
+<div class="grammar-item"><span class="gm-name">◆ 비교 강조: far too much</span> <span class="gm-ex">▶ spend far too much time</span> <span class="gm-pt">★ far + too much = "지나치게 너무 많은"; too much의 강조 부사 far — 어휘·어법</span></div>
+<div class="grammar-item"><span class="gm-name">◆ 분사구문 (능동, 동시상황)</span> <span class="gm-ex">▶ ~ , [doing what is referred to as ~]</span> <span class="gm-pt">★ 주어(we)가 동시에 하는 행동 — while we are doing의 분사구문 — 어법 단골</span></div>
+<div class="grammar-item"><span class="gm-name">◆ what is referred to as (관계대명사 what)</span> <span class="gm-ex">▶ "~로 일컬어지는 것"</span> <span class="gm-pt">★ refer to A as B (A를 B라고 부르다)의 수동형; what이 선행사 포함 — 어법·어휘 빈출</span></div>
+</div>
+</div>
+
+<!-- 문장 4 -->
+<div class="sentence-block">
+<span class="sent-num">④</span>
+<div class="eng-box">This style of working is not cognitively demanding but is rather an execution of logical-type tasks that rarely create new value (although they may still be important).</div>
+<div class="slash">This style of working / is not cognitively demanding / but is rather an execution / of logical-type tasks / that rarely create new value / (although they may still be important).</div>
+<div class="literal">이 작업 방식은 / 인지적으로 부담스럽지 않다 / 오히려 수행이다 / 논리적 유형의 과업들의 / 좀처럼 새로운 가치를 창출하지 못하는 / (비록 그것들이 여전히 중요할 수는 있지만)</div>
+<div class="grammar-list">
+<div class="grammar-item"><span class="gm-name">◆ not A but rather B (강조 대조)</span> <span class="gm-ex">▶ is not cognitively demanding but is rather ~</span> <span class="gm-pt">★ "A가 아니라 오히려 B" — not A but B의 강조형; rather가 B 강조 — 어법 빈출</span></div>
+<div class="grammar-item"><span class="gm-name">◆ 부사 + 형용사 (cognitively demanding)</span> <span class="gm-ex">▶ cognitively demanding = "인지적으로 부담스러운"</span> <span class="gm-pt">★ 부사 cognitively가 분사형용사 demanding을 수식; 분사 형용사 어휘 — physically/emotionally demanding 등 응용</span></div>
+<div class="grammar-item"><span class="gm-name">◆ 관계대명사 that (주격, 복수 선행사)</span> <span class="gm-ex">▶ tasks [that rarely create new value]</span> <span class="gm-pt">★ 선행사 tasks(복수) → 동사 create(복수형); 수일치 어법 출제</span></div>
+<div class="grammar-item"><span class="gm-name">◆ 양보 부사절 although</span> <span class="gm-ex">▶ (although they may still be important)</span> <span class="gm-pt">★ "비록 ~일지라도" 양보; 괄호 안 삽입 형태로 부연 의미 추가 — 글 구조 단서</span></div>
+</div>
+</div>
+
+<!-- 문장 5 -->
+<div class="sentence-block">
+<span class="sent-num">⑤</span>
+<div class="eng-box">We often perform these tasks while we are distracted.</div>
+<div class="slash">We often perform these tasks / while we are distracted.</div>
+<div class="literal">우리는 종종 이러한 일을 수행한다 / 우리가 산만한 상태에서</div>
+<div class="grammar-list">
+<div class="grammar-item"><span class="gm-name">◆ 시간의 접속사 while (~하는 동안)</span> <span class="gm-ex">▶ while we are distracted</span> <span class="gm-pt">★ "~하는 동안/~한 상태에서"; while + 주어 + be동사 + p.p. = 수동·상태 — 어법 출제</span></div>
+<div class="grammar-item"><span class="gm-name">◆ be distracted (수동태 상태)</span> <span class="gm-ex">▶ "주의가 산만해진 (상태이다)"</span> <span class="gm-pt">★ distract A from B(A를 B로부터 산만하게 하다)의 수동형; 본문에서는 우리가 산만해진 상태 — 어휘</span></div>
+</div>
+</div>
+
+<!-- 문장 6 -->
+<div class="sentence-block">
+<span class="sent-num">⑥</span>
+<div class="eng-box">Shallow work has its place, both because routine-type tasks need to be done and because we cannot spend our entire time doing deep work.</div>
+<div class="slash">Shallow work has its place, / both because / routine-type tasks need to be done / and because / we cannot spend our entire time / doing deep work.</div>
+<div class="literal">얕은 작업도 그 나름의 자리가 있다 / ~ 둘 다 / 일상적 유형의 업무는 처리되어야 하기 때문에 / 그리고 ~ 때문에 / 우리는 전체 시간을 보낼 수 없기 때문에 / 깊은 작업을 하면서</div>
+<div class="grammar-list">
+<div class="grammar-item"><span class="gm-name">◆ have its place (관용 표현)</span> <span class="gm-ex">▶ "~도 나름의 가치/역할이 있다"</span> <span class="gm-pt">★ 양보·인정의 표현; "비록 ~지만 무용한 것은 아니다"는 뉘앙스 — 어휘 빈출</span></div>
+<div class="grammar-item"><span class="gm-name">◆ both A and B (상관접속사, 절 병렬)</span> <span class="gm-ex">▶ both [because ~] and [because ~]</span> <span class="gm-pt">★ both A and B에서 A·B 자리에 because 부사절 두 개; 형태 일치 어법 단골</span></div>
+<div class="grammar-item"><span class="gm-name">◆ need + to부정사 수동 (need to be p.p.)</span> <span class="gm-ex">▶ tasks need to be done</span> <span class="gm-pt">★ 주어가 의미상 동작의 대상 → 수동형 to be done; need V-ing(=수동 의미)와 함께 출제</span></div>
+<div class="grammar-item"><span class="gm-name">◆ spend + 시간 + (in) V-ing</span> <span class="gm-ex">▶ spend our entire time doing deep work</span> <span class="gm-pt">★ "~하는 데 시간을 쓰다"; in이 생략된 형태가 일반적 — 영작·어법 빈출</span></div>
+</div>
+</div>
+
+<!-- 문장 7 -->
+<div class="sentence-block">
+<span class="sent-num">⑦</span>
+<div class="eng-box">The problem with too much shallow work is that we feel busy, maybe even stressed, but we rarely see any output reflecting our experienced effort.</div>
+<div class="slash">The problem with too much shallow work / is that / we feel busy, / maybe even stressed, / but we rarely see / any output / reflecting our experienced effort.</div>
+<div class="literal">너무 많은 얕은 작업의 문제는 / ~이다 / 우리가 바쁘다고 느끼는 것 / 어쩌면 스트레스조차 받는 것 / 그러나 우리는 좀처럼 보지 못한다 / 어떤 성과도 / 우리가 경험한 노력을 반영하는</div>
+<div class="grammar-list">
+<div class="grammar-item"><span class="gm-name">◆ 명사절 보어의 that</span> <span class="gm-ex">▶ The problem ~ is [that we feel busy ~]</span> <span class="gm-pt">★ be동사 뒤의 보어 명사절을 이끄는 접속사 that; 절 안 주어·동사 완전 — 어법 출제</span></div>
+<div class="grammar-item"><span class="gm-name">◆ 형용사 보어 병렬 (feel + 형용사)</span> <span class="gm-ex">▶ feel [busy], maybe even [stressed]</span> <span class="gm-pt">★ 감각동사 feel + 형용사; 두 형용사가 부연 삽입 어구 maybe even으로 연결</span></div>
+<div class="grammar-item"><span class="gm-name">◆ 부정의 빈도부사 rarely</span> <span class="gm-ex">▶ we rarely see any output</span> <span class="gm-pt">★ rarely는 부정의 의미 (= almost never); not과 함께 쓰면 이중부정 오류 — 어법 출제</span></div>
+<div class="grammar-item"><span class="gm-name">◆ 현재분사 후치수식</span> <span class="gm-ex">▶ output [reflecting our experienced effort]</span> <span class="gm-pt">★ 능동의 의미 → 현재분사 reflecting; which reflects의 축약형 — 어법 빈출</span></div>
+</div>
+</div>
+
+</div>
+</div>
+
+<!-- ③ 핵심단어·표현 -->
+<div class="tab-content" id="p2-words">
+<div class="card">
+<h3>Key Vocabulary</h3>
+<div class="sub">수능·내신 빈출 어휘 및 핵심 표현</div>
+<div class="word-grid">
+<div class="word-row"><div class="word-en">deep work</div><div class="word-ko">깊은 작업, 몰입 작업</div><div class="word-pos">n.phr.</div><div class="word-deriv">—</div></div>
+<div class="word-row"><div class="word-en">shallow work</div><div class="word-ko">얕은 작업</div><div class="word-pos">n.phr.</div><div class="word-deriv">shallow (adj.)</div></div>
+<div class="word-row"><div class="word-en">concentration</div><div class="word-ko">집중</div><div class="word-pos">n.</div><div class="word-deriv">concentrate (v.), concentrated (adj.)</div></div>
+<div class="word-row"><div class="word-en">cognitive</div><div class="word-ko">인지의, 인식의</div><div class="word-pos">adj.</div><div class="word-deriv">cognition (n.), cognitively (adv.)</div></div>
+<div class="word-row"><div class="word-en">capability</div><div class="word-ko">능력, 역량</div><div class="word-pos">n.</div><div class="word-deriv">capable (adj.)</div></div>
+<div class="word-row"><div class="word-en">replicate</div><div class="word-ko">복제하다, 재현하다</div><div class="word-pos">v.</div><div class="word-deriv">replication (n.), replica (n.)</div></div>
+<div class="word-row"><div class="word-en">distraction</div><div class="word-ko">주의 산만, 방해</div><div class="word-pos">n.</div><div class="word-deriv">distract (v.), distracted (adj.)</div></div>
+<div class="word-row"><div class="word-en">distraction-free</div><div class="word-ko">방해 요소가 없는</div><div class="word-pos">adj.</div><div class="word-deriv">—</div></div>
+<div class="word-row"><div class="word-en">scale</div><div class="word-ko">척도, 범위</div><div class="word-pos">n.</div><div class="word-deriv">—</div></div>
+<div class="word-row"><div class="word-en">refer to A as B</div><div class="word-ko">A를 B라고 부르다</div><div class="word-pos">v.phr.</div><div class="word-deriv">reference (n.)</div></div>
+<div class="word-row"><div class="word-en">demanding</div><div class="word-ko">부담스러운, 까다로운</div><div class="word-pos">adj.</div><div class="word-deriv">demand (n./v.)</div></div>
+<div class="word-row"><div class="word-en">execution</div><div class="word-ko">수행, 실행</div><div class="word-pos">n.</div><div class="word-deriv">execute (v.), executive (adj./n.)</div></div>
+<div class="word-row"><div class="word-en">logical</div><div class="word-ko">논리적인</div><div class="word-pos">adj.</div><div class="word-deriv">logic (n.), logically (adv.)</div></div>
+<div class="word-row"><div class="word-en">routine</div><div class="word-ko">일상적인, 반복적인</div><div class="word-pos">adj./n.</div><div class="word-deriv">routinely (adv.)</div></div>
+<div class="word-row"><div class="word-en">have its place</div><div class="word-ko">나름의 역할/가치가 있다</div><div class="word-pos">v.phr.</div><div class="word-deriv">—</div></div>
+<div class="word-row"><div class="word-en">output</div><div class="word-ko">성과, 산출물</div><div class="word-pos">n.</div><div class="word-deriv">—</div></div>
+<div class="word-row"><div class="word-en">reflect</div><div class="word-ko">반영하다</div><div class="word-pos">v.</div><div class="word-deriv">reflection (n.), reflective (adj.)</div></div>
+<div class="word-row"><div class="word-en">experienced effort</div><div class="word-ko">경험한 노력, 들인 수고</div><div class="word-pos">n.phr.</div><div class="word-deriv">experience (n./v.)</div></div>
+<div class="word-row"><div class="word-en">rarely</div><div class="word-ko">좀처럼 ~않다</div><div class="word-pos">adv.</div><div class="word-deriv">rare (adj.)</div></div>
+</div>
+</div>
+</div>
+
+<!-- ④ 전문해석 -->
+<div class="tab-content" id="p2-trans">
+<div class="card">
+<h3>Translation</h3>
+<div class="sub">자연스러운 한국어 의역</div>
+<div class="translation">
+깊은 작업(deep work)이란, 인지 능력을 한계까지 밀어붙이는 깊은 집중 상태로 어떤 활동을 수행하는 것이며, 그렇게 함으로써 새로운 가치를 창출하고 자신의 기술을 향상시키는 것이다. 이러한 노력은 쉽게 복제될 수 없으며, 깊은 작업을 할 수 있으려면 방해받지 않는 환경이 필요하다. 그러나 많은 사람들에게 우리는 척도의 반대편 끝에서 너무 많은 시간을 보낸다. 즉, 이른바 얕은 작업(shallow work)을 하면서 말이다. 이러한 작업 방식은 인지적으로 부담스럽지 않으며, 오히려 좀처럼 새로운 가치를 창출하지 않는 논리적 성격의 업무를 처리하는 일이다(비록 그것이 여전히 중요할 수는 있지만). 우리는 흔히 산만한 상태에서 이런 업무를 수행한다. 얕은 작업도 나름의 역할이 있는데, 일상적 업무는 처리되어야 하기 때문이며, 또한 우리가 모든 시간을 깊은 작업에만 쓸 수는 없기 때문이다. 너무 많은 얕은 작업의 문제점은, 우리가 바쁘다고 또는 심지어 스트레스를 받는다고 느끼지만, 우리가 들인 노력을 반영하는 성과는 좀처럼 보이지 않는다는 점이다.
+</div>
+</div>
+</div>
+
+<!-- ⑤ 주제·요지 -->
+<div class="tab-content" id="p2-theme">
+<div class="card">
+<h3>Theme &amp; Main Idea</h3>
+<div class="sub">주제 · 요지 · 글의 구조</div>
+
+<div class="theme-box">
+<div class="theme-label">TOPIC 주제</div>
+<div class="theme-content">깊은 작업(deep work)과 얕은 작업(shallow work)의 차이와 가치</div>
+</div>
+
+<div class="theme-box">
+<div class="theme-label">MAIN IDEA 요지</div>
+<div class="theme-content">깊은 집중을 요하는 deep work만이 새로운 가치와 기술 향상을 창출하지만, 많은 사람들은 산만한 상태에서 shallow work에 너무 많은 시간을 쓰며 바쁨을 느낄 뿐 실질적 성과는 거두지 못한다.</div>
+</div>
+
+<div class="theme-box">
+<div class="theme-label">STRUCTURE 구조 흐름</div>
+<div class="structure-flow">
+<div class="flow-step"><span class="step-num">① 정의</span>Deep work = 깊은 집중 + 인지 능력 한계 도전 → 새 가치·기술 향상</div>
+<div class="flow-step"><span class="step-num">② 조건</span>방해받지 않는 환경 필요 — 복제 불가능한 노력</div>
+<div class="flow-step"><span class="step-num">③ 대조</span>Shallow work = 인지 부담 없는 논리적 업무, 산만한 상태에서 수행</div>
+<div class="flow-step"><span class="step-num">④ 결론</span>얕은 작업도 필요하지만 과도하면 바쁨·스트레스만 있고 성과는 없음</div>
+</div>
+</div>
+</div>
+</div>
+
+<!-- ⑥ 배경지식 -->
+<div class="tab-content" id="p2-bg">
+<div class="card">
+<h3>Background Knowledge</h3>
+<div class="sub">지문 이해를 돕는 배경 지식</div>
+<div class="background">
+<h4>1. Cal Newport와 'Deep Work' 개념</h4>
+<p>"Deep Work" 개념은 미국 조지타운 대학 컴퓨터과학 교수 <strong>Cal Newport</strong>가 2016년 출간한 동명의 베스트셀러에서 대중화시킨 개념이다. 그는 deep work를 <strong>"인지 능력을 한계까지 밀어붙이는 방해받지 않는 상태에서 수행되는 전문적 활동"</strong>으로 정의했다. 본문의 정의와 정확히 일치한다. Newport는 디지털 시대에 deep work 능력이 점점 희귀해지면서 동시에 점점 더 가치가 높아진다고 주장했다.</p>
+
+<h4>2. Shallow Work와 'Busy Work'의 함정</h4>
+<p>Shallow work는 이메일 확인, 짧은 회의, 단순 행정 처리 등 인지적 부담은 낮지만 시간을 많이 소모하는 업무를 말한다. 본문이 지적하듯 이런 업무는 <strong>"바쁘다는 착각(illusion of productivity)"</strong>을 만들지만 실질적 가치는 거의 없다. 심리학에서는 이를 <strong>"productivity theater(생산성 연극)"</strong>라 부르기도 한다.</p>
+
+<h4>3. Flow 이론 — 몰입의 과학</h4>
+<p>헝가리계 미국 심리학자 <strong>Mihaly Csikszentmihalyi</strong>의 <strong>"몰입(Flow)"</strong> 이론은 deep work의 학문적 기반이다. 도전 과제(challenge)와 기술 수준(skill)이 모두 높을 때 진입하는 깊은 집중 상태로, 시간 감각이 사라지고 자아 의식이 사라지는 최적 경험 상태를 가리킨다. Deep work는 바로 이 flow를 직장 환경에서 의도적으로 만들어내는 작업 방식이다.</p>
+
+<h4>4. Attention Economy와 산만함의 비용</h4>
+<p>현대는 <strong>"주의 경제(Attention Economy)"</strong> 시대로, 스마트폰 알림·SNS·끊임없는 이메일이 우리의 주의를 끊임없이 빼앗는다. 신경과학 연구에 따르면 한 번 집중이 깨지면 <strong>다시 깊은 몰입 상태로 돌아오는 데 평균 23분</strong>이 걸린다(Univ. of California Irvine 연구). 이것이 본문이 강조하는 "distraction-free environment"가 필수인 이유다.</p>
+</div>
+</div>
+</div>
+
+<!-- ⑦ 변형문제 -->
+<div class="tab-content" id="p2-quiz">
+<div class="card">
+<h3>Practice Questions</h3>
+<div class="sub">5지선다 인터랙티브 + 서술형 2문항 (답 직접 작성)</div>
+
+<!-- Q1 주제추론 -->
+<div class="quiz-block">
+<div class="quiz-q"><span class="qtype">주제추론</span>1. 윗글의 주제로 가장 적절한 것은?</div>
+<ul class="quiz-opts" id="q2-1">
+<li onclick="check(2,1,1,false)"><span class="opt-num">①</span> 직장에서의 스트레스 관리 방법</li>
+<li onclick="check(2,1,2,false)"><span class="opt-num">②</span> 인지 능력을 측정하는 다양한 척도</li>
+<li onclick="check(2,1,3,true)"><span class="opt-num">③</span> 깊은 작업과 얕은 작업의 차이 및 가치</li>
+<li onclick="check(2,1,4,false)"><span class="opt-num">④</span> 일상 업무를 자동화하는 효율적 도구</li>
+<li onclick="check(2,1,5,false)"><span class="opt-num">⑤</span> 디지털 환경이 인간에게 미치는 영향</li>
+</ul>
+<div class="quiz-fb" id="fb-q2-1"></div>
+<button class="reset-btn" onclick="resetQuiz(2,1)">↺ 다시 풀기</button>
+</div>
+
+<!-- Q2 빈칸추론 -->
+<div class="quiz-block">
+<div class="quiz-q"><span class="qtype">빈칸추론</span>2. 다음 빈칸에 들어갈 말로 가장 적절한 것은?</div>
+<div class="quiz-passage">Deep work is when you perform an activity with deep concentration that pushes your cognitive capabilities … These efforts are hard to replicate; and to be able to do deep work, we need a ____________ environment.</div>
+<ul class="quiz-opts" id="q2-2">
+<li onclick="check(2,2,1,false)"><span class="opt-num">①</span> highly stimulating</li>
+<li onclick="check(2,2,2,true)"><span class="opt-num">②</span> distraction-free</li>
+<li onclick="check(2,2,3,false)"><span class="opt-num">③</span> collaborative</li>
+<li onclick="check(2,2,4,false)"><span class="opt-num">④</span> noise-filled</li>
+<li onclick="check(2,2,5,false)"><span class="opt-num">⑤</span> competitive</li>
+</ul>
+<div class="quiz-fb" id="fb-q2-2"></div>
+<button class="reset-btn" onclick="resetQuiz(2,2)">↺ 다시 풀기</button>
+</div>
+
+<!-- Q3 어법 -->
+<div class="quiz-block">
+<div class="quiz-q"><span class="qtype">어법</span>3. 다음 중 어법상 어색한 것은?</div>
+<div class="quiz-passage">Deep work is when you perform an activity with deep concentration ①that pushes your cognitive capabilities. … For many people though, we spend far too much time on the other end of the scale, ②doing what is referred to as shallow work. … Shallow work has its place, both ③because routine-type tasks need to be done and ④because we cannot spend our entire time ⑤to do deep work.</div>
+<ul class="quiz-opts" id="q2-3">
+<li onclick="check(2,3,1,false)"><span class="opt-num">①</span> that</li>
+<li onclick="check(2,3,2,false)"><span class="opt-num">②</span> doing</li>
+<li onclick="check(2,3,3,false)"><span class="opt-num">③</span> because</li>
+<li onclick="check(2,3,4,false)"><span class="opt-num">④</span> because</li>
+<li onclick="check(2,3,5,true)"><span class="opt-num">⑤</span> to do → doing</li>
+</ul>
+<div class="quiz-fb" id="fb-q2-3"></div>
+<button class="reset-btn" onclick="resetQuiz(2,3)">↺ 다시 풀기</button>
+</div>
+
+<!-- Q4 내용불일치 -->
+<div class="quiz-block">
+<div class="quiz-q"><span class="qtype">내용불일치</span>4. 윗글의 내용과 일치하지 <u>않는</u> 것은?</div>
+<ul class="quiz-opts" id="q2-4">
+<li onclick="check(2,4,1,false)"><span class="opt-num">①</span> 깊은 작업은 새로운 가치를 창출하고 기술을 향상시킨다.</li>
+<li onclick="check(2,4,2,false)"><span class="opt-num">②</span> 깊은 작업을 위해서는 방해받지 않는 환경이 필요하다.</li>
+<li onclick="check(2,4,3,true)"><span class="opt-num">③</span> 얕은 작업은 인지적으로 매우 부담스러운 활동이다.</li>
+<li onclick="check(2,4,4,false)"><span class="opt-num">④</span> 일상적 업무도 처리되어야 하므로 얕은 작업에도 자리가 있다.</li>
+<li onclick="check(2,4,5,false)"><span class="opt-num">⑤</span> 얕은 작업이 너무 많으면 바쁘게만 느낄 뿐 실질적 성과가 없다.</li>
+</ul>
+<div class="quiz-fb" id="fb-q2-4"></div>
+<button class="reset-btn" onclick="resetQuiz(2,4)">↺ 다시 풀기</button>
+</div>
+
+<!-- Q5 글의순서 -->
+<div class="quiz-block">
+<div class="quiz-q"><span class="qtype">글의순서</span>5. 주어진 글 다음에 이어질 글의 순서로 가장 적절한 것은?</div>
+<div class="quiz-passage">
+<strong>[주어진 글]</strong> Deep work is when you perform an activity with deep concentration that pushes your cognitive capabilities, and by doing so create new value and improve your skills.<br><br>
+<strong>(A)</strong> This style of working is not cognitively demanding but is rather an execution of logical-type tasks that rarely create new value. We often perform these tasks while we are distracted.<br>
+<strong>(B)</strong> These efforts are hard to replicate; and to be able to do deep work, we need a distraction-free environment. For many people though, we spend far too much time on the other end of the scale, doing what is referred to as shallow work.<br>
+<strong>(C)</strong> Shallow work has its place, but the problem with too much shallow work is that we feel busy, maybe even stressed, but we rarely see any output reflecting our experienced effort.
+</div>
+<ul class="quiz-opts" id="q2-5">
+<li onclick="check(2,5,1,false)"><span class="opt-num">①</span> (A) - (B) - (C)</li>
+<li onclick="check(2,5,2,false)"><span class="opt-num">②</span> (A) - (C) - (B)</li>
+<li onclick="check(2,5,3,true)"><span class="opt-num">③</span> (B) - (A) - (C)</li>
+<li onclick="check(2,5,4,false)"><span class="opt-num">④</span> (B) - (C) - (A)</li>
+<li onclick="check(2,5,5,false)"><span class="opt-num">⑤</span> (C) - (B) - (A)</li>
+</ul>
+<div class="quiz-fb" id="fb-q2-5"></div>
+<button class="reset-btn" onclick="resetQuiz(2,5)">↺ 다시 풀기</button>
+</div>
+
+<!-- 서술형 1 -->
+<div class="essay-block">
+<div class="essay-q">[서술형 1] 다음은 윗글의 핵심을 요약한 문장이다. 빈칸 (A), (B)에 들어갈 단어를 본문에서 찾아 쓰시오.</div>
+<div class="essay-cond">조건: 본문의 단어를 그대로 활용 · 각 한 단어</div>
+<div class="quiz-passage">Deep work, which requires deep <strong>(A) __________</strong> in a distraction-free setting, creates new value and improves skills, while too much shallow work makes us feel busy but produces little <strong>(B) __________</strong> reflecting our effort.</div>
+<textarea class="essay-area" placeholder="(A): &#10;(B): "></textarea>
+<button class="essay-toggle" onclick="toggleAns(2,1)">모범답안 보기 ▼</button>
+<div class="essay-ans" id="ans2-1">
+<strong>(A)</strong> concentration &nbsp;|&nbsp; <strong>(B)</strong> output<br>
+<strong>해설:</strong> 본문 ①번 문장 "with deep <em>concentration</em> that pushes your cognitive capabilities"와 ⑦번 문장 "we rarely see any <em>output</em> reflecting our experienced effort"에서 핵심 단어를 추출한다.
+</div>
+</div>
+
+<!-- 서술형 2 -->
+<div class="essay-block">
+<div class="essay-q">[서술형 2] 얕은 작업(shallow work)이 너무 많을 때 어떤 문제가 발생하는지, 본문 근거를 들어 영어 완전한 문장으로 서술하시오.</div>
+<div class="essay-cond">조건: 완전한 영어 문장 · 30 단어 내외 · "busy"와 "output" 두 단어 포함</div>
+<textarea class="essay-area" placeholder="여기에 답안을 작성하세요..."></textarea>
+<button class="essay-toggle" onclick="toggleAns(2,2)">모범답안 보기 ▼</button>
+<div class="essay-ans" id="ans2-2">
+<strong>모범답안:</strong> When we do too much shallow work, we feel busy and even stressed, but we rarely see any meaningful output that reflects the amount of effort we have put in.<br><br>
+<strong>해설:</strong> 본문 ⑦번 문장 "we feel busy, maybe even stressed, but we rarely see any output reflecting our experienced effort"의 핵심 — "바쁨·스트레스 느낌 ↔ 성과 부재"의 대조를 살린 답안.
+</div>
+</div>
+
+</div>
+</div>
+
+</div>
+<!-- ============ 지문 2 끝 ============ -->
+
+<!-- ============ 지문 3: Symbols and Subjective Reality ============ -->
+<div class="passage-block" id="p3">
+
+<div class="tabs">
+  <button class="tab active" onclick="showTab(3,'full')">① 전문</button>
+  <button class="tab" onclick="showTab(3,'analysis')">② 문장분석</button>
+  <button class="tab" onclick="showTab(3,'words')">③ 핵심단어·표현</button>
+  <button class="tab" onclick="showTab(3,'trans')">④ 전문해석</button>
+  <button class="tab" onclick="showTab(3,'theme')">⑤ 주제·요지</button>
+  <button class="tab" onclick="showTab(3,'bg')">⑥ 배경지식</button>
+  <button class="tab" onclick="showTab(3,'quiz')">⑦ 변형문제</button>
+</div>
+
+<!-- ① 전문 -->
+<div class="tab-content active" id="p3-full">
+<div class="card">
+<h3>Symbols and Subjective Reality</h3>
+<div class="sub">상징, 특히 언어가 만드는 주관적 현실</div>
+<div class="full-text">
+Symbols are instrumental in helping people derive meanings from social situations. In social encounters, each person's interpretation or definition of a given situation becomes a subjective reality from that person's viewpoint. We often assume that what we consider to be "reality" is shared by others; however, this assumption is often incorrect. Subjective reality is acquired and shared through agreed-upon symbols, especially language. If a person shouts "Fire!" in a crowded movie theater, for example, that language produces the same response (attempting to escape) in all of those who hear and understand it. When people in a group do not share the same meaning for a given symbol, however, confusion results; for example, people who did not know the meaning of the word fire would not know what the commotion was about. How people interpret the messages they receive and the situations they encounter becomes their subjective reality and may strongly influence their behavior.
+</div>
+</div>
+</div>
+
+<!-- ② 문장분석 -->
+<div class="tab-content" id="p3-analysis">
+<div class="card">
+<h3>Sentence Analysis</h3>
+<div class="sub">문장별 정밀 분석 · 직독직해 · 출제포인트</div>
+
+<div class="full-text-box">
+Symbols are instrumental in helping people derive meanings from social situations. In social encounters, each person's interpretation or definition of a given situation becomes a subjective reality from that person's viewpoint. We often assume that what we consider to be "reality" is shared by others; however, this assumption is often incorrect. Subjective reality is acquired and shared through agreed-upon symbols, especially language. If a person shouts "Fire!" in a crowded movie theater, for example, that language produces the same response (attempting to escape) in all of those who hear and understand it. When people in a group do not share the same meaning for a given symbol, however, confusion results; for example, people who did not know the meaning of the word fire would not know what the commotion was about. How people interpret the messages they receive and the situations they encounter becomes their subjective reality and may strongly influence their behavior.
+</div>
+
+<!-- 문장 1 -->
+<div class="sentence-block">
+<span class="sent-num">①</span>
+<div class="eng-box">Symbols are instrumental in helping people derive meanings from social situations.</div>
+<div class="slash">Symbols are instrumental / in helping people / derive meanings / from social situations.</div>
+<div class="literal">상징은 도구로서 중요하다 / 사람들이 ~하도록 돕는 데 / 의미를 끌어내도록 / 사회적 상황으로부터</div>
+<div class="grammar-list">
+<div class="grammar-item"><span class="gm-name">◆ be instrumental in V-ing</span> <span class="gm-ex">▶ "~하는 데 도구적이다, 중요한 역할을 하다"</span> <span class="gm-pt">★ 전치사 in 뒤에는 동명사(V-ing); be essential/crucial in V-ing와 동의 — 어법·영작 빈출</span></div>
+<div class="grammar-item"><span class="gm-name">◆ help + O + 동사원형 (5형식)</span> <span class="gm-ex">▶ helping people [derive meanings]</span> <span class="gm-pt">★ help는 목적격 보어로 원형부정사(derive) 또는 to부정사 모두 가능 — 어법 단골</span></div>
+<div class="grammar-item"><span class="gm-name">◆ derive A from B (관용)</span> <span class="gm-ex">▶ derive meanings from social situations</span> <span class="gm-pt">★ "B로부터 A를 끌어내다/얻다"; extract A from B와 동의 어휘</span></div>
+</div>
+</div>
+
+<!-- 문장 2 -->
+<div class="sentence-block">
+<span class="sent-num">②</span>
+<div class="eng-box">In social encounters, each person's interpretation or definition of a given situation becomes a subjective reality from that person's viewpoint.</div>
+<div class="slash">In social encounters, / each person's interpretation or definition / of a given situation / becomes a subjective reality / from that person's viewpoint.</div>
+<div class="literal">사회적 만남에서 / 각 개인의 해석 또는 정의는 / 주어진 상황에 대한 / 주관적 현실이 된다 / 그 사람의 관점에서</div>
+<div class="grammar-list">
+<div class="grammar-item"><span class="gm-name">◆ each + 단수명사 + 단수동사</span> <span class="gm-ex">▶ each person's interpretation ~ <strong>becomes</strong></span> <span class="gm-pt">★ each는 단수 취급 → becomes; 주어 핵심은 interpretation (단수) — 수일치 어법 빈출</span></div>
+<div class="grammar-item"><span class="gm-name">◆ 명사 두 개 병렬 + 공유 수식어</span> <span class="gm-ex">▶ [interpretation or definition] of a given situation</span> <span class="gm-pt">★ interpretation과 definition이 or로 병렬, 둘 다 of a given situation 수식어 공유 — 구조 출제</span></div>
+<div class="grammar-item"><span class="gm-name">◆ 과거분사 given (정해진, 주어진)</span> <span class="gm-ex">▶ a given situation = "특정한, 주어진 상황"</span> <span class="gm-pt">★ specific/particular와 동의의 형용사적 과거분사 — 어휘 빈출</span></div>
+</div>
+</div>
+
+<!-- 문장 3 -->
+<div class="sentence-block">
+<span class="sent-num">③</span>
+<div class="eng-box">We often assume that what we consider to be "reality" is shared by others; however, this assumption is often incorrect.</div>
+<div class="slash">We often assume / that / what we consider to be "reality" / is shared by others; / however, / this assumption / is often incorrect.</div>
+<div class="literal">우리는 종종 가정한다 / ~을 / 우리가 "현실"이라고 여기는 것이 / 다른 사람들에 의해 공유된다고 / 그러나 / 이 가정은 / 종종 부정확하다</div>
+<div class="grammar-list">
+<div class="grammar-item"><span class="gm-name">◆ 명사절 접속사 that + 5형식 동사 consider</span> <span class="gm-ex">▶ assume [that what we consider to be "reality" is shared ~]</span> <span class="gm-pt">★ consider + O + (to be) + 보어 = "O를 ~로 여기다"; to be 생략도 가능 — 어법 출제</span></div>
+<div class="grammar-item"><span class="gm-name">◆ 관계대명사 what (절 안 주어)</span> <span class="gm-ex">▶ [what we consider to be "reality"] is shared ~</span> <span class="gm-pt">★ what = the thing(s) that; 명사절을 이끌며 동시에 절 안에서 consider의 목적어 역할 — 어법 단골</span></div>
+<div class="grammar-item"><span class="gm-name">◆ 세미콜론(;) + however (대조 연결)</span> <span class="gm-ex">▶ ~ is shared by others; however, this assumption ~</span> <span class="gm-pt">★ 두 독립절을 연결하는 세미콜론 + 대조 부사 however; 마침표로 분리해도 동일 — 문장 부호 어법</span></div>
+</div>
+</div>
+
+<!-- 문장 4 -->
+<div class="sentence-block">
+<span class="sent-num">④</span>
+<div class="eng-box">Subjective reality is acquired and shared through agreed-upon symbols, especially language.</div>
+<div class="slash">Subjective reality / is acquired and shared / through agreed-upon symbols, / especially language.</div>
+<div class="literal">주관적 현실은 / 획득되고 공유된다 / 합의된 상징을 통해 / 특히 언어를 통해</div>
+<div class="grammar-list">
+<div class="grammar-item"><span class="gm-name">◆ 수동태 동사 두 개 병렬 (and)</span> <span class="gm-ex">▶ is [acquired] and [shared] — 공통 be동사 is</span> <span class="gm-pt">★ 두 과거분사가 and로 병렬; is가 공통, 형태 일치 어법 출제</span></div>
+<div class="grammar-item"><span class="gm-name">◆ 복합형용사 agreed-upon</span> <span class="gm-ex">▶ agreed-upon symbols = "합의된 상징"</span> <span class="gm-pt">★ agree upon(합의하다)의 과거분사형 복합형용사; 하이픈 결합 — 어휘 빈출</span></div>
+<div class="grammar-item"><span class="gm-name">◆ especially (부연·강조 부사)</span> <span class="gm-ex">▶ symbols, especially language</span> <span class="gm-pt">★ 앞 명사의 대표적 예를 강조; in particular와 동의 — 글 구조 핵심 단서</span></div>
+</div>
+</div>
+
+<!-- 문장 5 -->
+<div class="sentence-block">
+<span class="sent-num">⑤</span>
+<div class="eng-box">If a person shouts "Fire!" in a crowded movie theater, for example, that language produces the same response (attempting to escape) in all of those who hear and understand it.</div>
+<div class="slash">If a person shouts "Fire!" / in a crowded movie theater, / for example, / that language produces / the same response / (attempting to escape) / in all of those / who hear and understand it.</div>
+<div class="literal">만약 어떤 사람이 "불이야!"라고 외친다면 / 붐비는 영화관에서 / 예를 들어 / 그 언어는 만들어낸다 / 동일한 반응을 / (탈출하려는 시도) / 모든 사람들에게서 / 그것을 듣고 이해하는</div>
+<div class="grammar-list">
+<div class="grammar-item"><span class="gm-name">◆ 직설법 조건절 (현재시제)</span> <span class="gm-ex">▶ If a person shouts ~, that language produces ~</span> <span class="gm-pt">★ 일반적·반복적 조건은 직설법 현재형; 가정법 과거(과거형 동사)와 구분 — 어법 단골</span></div>
+<div class="grammar-item"><span class="gm-name">◆ 괄호 안 동격 표현</span> <span class="gm-ex">▶ the same response [(attempting to escape)]</span> <span class="gm-pt">★ response를 부연 설명하는 동명사구; "~하는 것이라는 반응" — 동격의 동명사구</span></div>
+<div class="grammar-item"><span class="gm-name">◆ 관계대명사 who + 동사 두 개 병렬</span> <span class="gm-ex">▶ all of those [who [hear] and [understand] it]</span> <span class="gm-pt">★ 선행사 those + 주격 who + hear and understand 두 동사 병렬 — 어법 출제</span></div>
+<div class="grammar-item"><span class="gm-name">◆ all of those who ~ (관용)</span> <span class="gm-ex">▶ "~한 모든 사람들"</span> <span class="gm-pt">★ those who = "~한 사람들"; all of로 강조 — 어휘·구조 빈출</span></div>
+</div>
+</div>
+
+<!-- 문장 6 -->
+<div class="sentence-block">
+<span class="sent-num">⑥</span>
+<div class="eng-box">When people in a group do not share the same meaning for a given symbol, however, confusion results; for example, people who did not know the meaning of the word fire would not know what the commotion was about.</div>
+<div class="slash">When people in a group / do not share the same meaning / for a given symbol, / however, / confusion results; / for example, / people / who did not know the meaning of the word fire / would not know / what the commotion was about.</div>
+<div class="literal">집단 내 사람들이 / 동일한 의미를 공유하지 않을 때 / 주어진 상징에 대해 / 그러나 / 혼란이 생긴다 / 예를 들어 / 사람들은 / fire라는 단어의 의미를 알지 못한 / 알지 못할 것이다 / 그 소란이 무엇에 관한 것인지를</div>
+<div class="grammar-list">
+<div class="grammar-item"><span class="gm-name">◆ 자동사 result (결과로 생기다)</span> <span class="gm-ex">▶ confusion results = "혼란이 발생한다"</span> <span class="gm-pt">★ result from(~에서 비롯되다)/in(~을 초래하다)과 구분; 자동사로만 쓰일 때 "발생하다" — 어휘 출제</span></div>
+<div class="grammar-item"><span class="gm-name">◆ 가정법 과거 (현재 사실의 반대)</span> <span class="gm-ex">▶ people [who did not know ~] would not know what ~</span> <span class="gm-pt">★ "(만약 ~을 모른다면) 알지 못할 것이다"; 현재 사실의 반대를 가정 — 어법 핵심</span></div>
+<div class="grammar-item"><span class="gm-name">◆ 간접의문문 (의문사절)</span> <span class="gm-ex">▶ would not know [what the commotion was about]</span> <span class="gm-pt">★ what + 주어 + 동사 어순; 의문문 어순(was the commotion)으로 쓰면 오류 — 어법 단골</span></div>
+</div>
+</div>
+
+<!-- 문장 7 -->
+<div class="sentence-block">
+<span class="sent-num">⑦</span>
+<div class="eng-box">How people interpret the messages they receive and the situations they encounter becomes their subjective reality and may strongly influence their behavior.</div>
+<div class="slash">How people interpret / the messages they receive / and the situations they encounter / becomes / their subjective reality / and may strongly influence / their behavior.</div>
+<div class="literal">사람들이 어떻게 해석하는지가 / 그들이 받는 메시지와 / 그들이 마주하는 상황을 / ~이 된다 / 그들의 주관적 현실 / 그리고 강하게 영향을 줄 수 있다 / 그들의 행동에</div>
+<div class="grammar-list">
+<div class="grammar-item"><span class="gm-name">◆ 의문사 How가 이끄는 명사절 주어</span> <span class="gm-ex">▶ [How people interpret ~] <strong>becomes</strong> ~ </span> <span class="gm-pt">★ 명사절이 문장 주어 → 단수 취급 → becomes; "사람들이 어떻게 해석하는지" — 어법 핵심</span></div>
+<div class="grammar-item"><span class="gm-name">◆ 목적격 관계대명사 생략 (두 번)</span> <span class="gm-ex">▶ the messages [(that) they receive] and the situations [(that) they encounter]</span> <span class="gm-pt">★ 두 개의 명사구 모두 목적격 관계대명사 that 생략; 해석 시 명사 + 주어 + 동사 패턴 파악</span></div>
+<div class="grammar-item"><span class="gm-name">◆ 본동사 두 개 병렬 (and)</span> <span class="gm-ex">▶ [becomes their subjective reality] and [may strongly influence their behavior]</span> <span class="gm-pt">★ 주어(How절)에 본동사 두 개가 and로 병렬; 시제·형태 일치 어법 단골</span></div>
+</div>
+</div>
+
+</div>
+</div>
+
+<!-- ③ 핵심단어·표현 -->
+<div class="tab-content" id="p3-words">
+<div class="card">
+<h3>Key Vocabulary</h3>
+<div class="sub">수능·내신 빈출 어휘 및 핵심 표현</div>
+<div class="word-grid">
+<div class="word-row"><div class="word-en">symbol</div><div class="word-ko">상징, 기호</div><div class="word-pos">n.</div><div class="word-deriv">symbolic (adj.), symbolize (v.)</div></div>
+<div class="word-row"><div class="word-en">instrumental</div><div class="word-ko">도구적인, 중요한 역할을 하는</div><div class="word-pos">adj.</div><div class="word-deriv">instrument (n.)</div></div>
+<div class="word-row"><div class="word-en">derive A from B</div><div class="word-ko">B에서 A를 끌어내다</div><div class="word-pos">v.phr.</div><div class="word-deriv">derivation (n.), derivative (adj.)</div></div>
+<div class="word-row"><div class="word-en">encounter</div><div class="word-ko">만남, 마주침 / 마주치다</div><div class="word-pos">n./v.</div><div class="word-deriv">—</div></div>
+<div class="word-row"><div class="word-en">interpretation</div><div class="word-ko">해석</div><div class="word-pos">n.</div><div class="word-deriv">interpret (v.), interpreter (n.)</div></div>
+<div class="word-row"><div class="word-en">definition</div><div class="word-ko">정의</div><div class="word-pos">n.</div><div class="word-deriv">define (v.)</div></div>
+<div class="word-row"><div class="word-en">subjective</div><div class="word-ko">주관적인</div><div class="word-pos">adj.</div><div class="word-deriv">subjectively (adv.), subject (n.)</div></div>
+<div class="word-row"><div class="word-en">viewpoint</div><div class="word-ko">관점</div><div class="word-pos">n.</div><div class="word-deriv">—</div></div>
+<div class="word-row"><div class="word-en">assume</div><div class="word-ko">가정하다, 추정하다</div><div class="word-pos">v.</div><div class="word-deriv">assumption (n.)</div></div>
+<div class="word-row"><div class="word-en">consider A (to be) B</div><div class="word-ko">A를 B로 여기다</div><div class="word-pos">v.phr.</div><div class="word-deriv">consideration (n.)</div></div>
+<div class="word-row"><div class="word-en">acquire</div><div class="word-ko">획득하다, 얻다</div><div class="word-pos">v.</div><div class="word-deriv">acquisition (n.)</div></div>
+<div class="word-row"><div class="word-en">agreed-upon</div><div class="word-ko">합의된</div><div class="word-pos">adj.</div><div class="word-deriv">agreement (n.)</div></div>
+<div class="word-row"><div class="word-en">crowded</div><div class="word-ko">붐비는</div><div class="word-pos">adj.</div><div class="word-deriv">crowd (n.)</div></div>
+<div class="word-row"><div class="word-en">produce a response</div><div class="word-ko">반응을 유발하다</div><div class="word-pos">v.phr.</div><div class="word-deriv">response (n.), respond (v.)</div></div>
+<div class="word-row"><div class="word-en">attempt to V</div><div class="word-ko">~하려고 시도하다</div><div class="word-pos">v.phr.</div><div class="word-deriv">attempt (n.)</div></div>
+<div class="word-row"><div class="word-en">confusion</div><div class="word-ko">혼란</div><div class="word-pos">n.</div><div class="word-deriv">confuse (v.), confused (adj.)</div></div>
+<div class="word-row"><div class="word-en">commotion</div><div class="word-ko">소란, 동요</div><div class="word-pos">n.</div><div class="word-deriv">—</div></div>
+<div class="word-row"><div class="word-en">interpret</div><div class="word-ko">해석하다</div><div class="word-pos">v.</div><div class="word-deriv">interpretation (n.)</div></div>
+<div class="word-row"><div class="word-en">influence</div><div class="word-ko">영향을 미치다</div><div class="word-pos">v./n.</div><div class="word-deriv">influential (adj.)</div></div>
+<div class="word-row"><div class="word-en">behavior</div><div class="word-ko">행동</div><div class="word-pos">n.</div><div class="word-deriv">behave (v.), behavioral (adj.)</div></div>
+</div>
+</div>
+</div>
+
+<!-- ④ 전문해석 -->
+<div class="tab-content" id="p3-trans">
+<div class="card">
+<h3>Translation</h3>
+<div class="sub">자연스러운 한국어 의역</div>
+<div class="translation">
+상징은 사람들이 사회적 상황으로부터 의미를 끌어내는 데 중요한 도구 역할을 한다. 사회적 만남 속에서 어떤 상황에 대한 각 개인의 해석 혹은 정의는 그 사람의 관점에서는 주관적 현실이 된다. 우리는 종종 우리가 "현실"이라고 여기는 것이 다른 사람들에게도 공유된다고 가정하지만, 이 가정은 종종 부정확하다. 주관적 현실은 합의된 상징, 특히 언어를 통해서 획득되고 공유된다. 예를 들어 어떤 사람이 붐비는 영화관에서 "불이야!"라고 외친다면, 그 언어는 그것을 듣고 이해하는 모든 사람에게서 동일한 반응(탈출하려는 시도)을 일으킨다. 그러나 집단 안의 사람들이 어떤 상징에 대해 동일한 의미를 공유하지 않을 때에는 혼란이 발생한다. 예를 들어 'fire'라는 단어의 의미를 모르는 사람들은 그 소란이 무엇에 관한 것인지를 알지 못할 것이다. 사람들이 자신이 받는 메시지와 마주하는 상황을 어떻게 해석하는가가 곧 그들의 주관적 현실이 되고, 이는 그들의 행동에 강하게 영향을 끼칠 수 있다.
+</div>
+</div>
+</div>
+
+<!-- ⑤ 주제·요지 -->
+<div class="tab-content" id="p3-theme">
+<div class="card">
+<h3>Theme &amp; Main Idea</h3>
+<div class="sub">주제 · 요지 · 글의 구조</div>
+
+<div class="theme-box">
+<div class="theme-label">TOPIC 주제</div>
+<div class="theme-content">상징(특히 언어)을 매개로 형성·공유되는 주관적 현실</div>
+</div>
+
+<div class="theme-box">
+<div class="theme-label">MAIN IDEA 요지</div>
+<div class="theme-content">상황에 대한 각자의 해석이 주관적 현실이 되며, 이 현실은 합의된 상징(특히 언어)을 통해 공유되어 동일한 반응을 이끌어내지만, 상징의 의미가 공유되지 않을 때 혼란이 발생하고 해석 방식이 결국 행동에까지 영향을 미친다.</div>
+</div>
+
+<div class="theme-box">
+<div class="theme-label">STRUCTURE 구조 흐름</div>
+<div class="structure-flow">
+<div class="flow-step"><span class="step-num">① 도입</span>상징은 사회적 상황의 의미를 끌어내는 도구</div>
+<div class="flow-step"><span class="step-num">② 핵심 개념</span>각자의 해석 = 주관적 현실 / 공유 가정은 종종 부정확</div>
+<div class="flow-step"><span class="step-num">③ 예시·대조</span>"Fire!" 공유 → 동일 반응 / 의미 모르면 → 혼란</div>
+<div class="flow-step"><span class="step-num">④ 결론</span>해석 방식 = 주관적 현실 → 행동에 강한 영향</div>
+</div>
+</div>
+</div>
+</div>
+
+<!-- ⑥ 배경지식 -->
+<div class="tab-content" id="p3-bg">
+<div class="card">
+<h3>Background Knowledge</h3>
+<div class="sub">지문 이해를 돕는 배경 지식</div>
+<div class="background">
+<h4>1. Symbolic Interactionism — 상징적 상호작용론</h4>
+<p>본문은 미국 사회학의 핵심 이론인 <strong>상징적 상호작용론(Symbolic Interactionism)</strong>의 핵심 개념을 다룬다. 시카고 대학의 <strong>George Herbert Mead</strong>가 기초를 닦고 <strong>Herbert Blumer</strong>가 1937년 명명한 이 이론은 (1) 인간이 사물·상황에 부여하는 <strong>의미(meaning)</strong>에 따라 행동하며, (2) 이 의미는 <strong>사회적 상호작용</strong>에서 만들어지고, (3) 의미는 개인의 <strong>해석 과정</strong>을 통해 다루어진다는 세 명제로 요약된다.</p>
+
+<h4>2. Thomas Theorem — 상황 정의의 힘</h4>
+<p>"사람이 어떤 상황을 실재(real)로 정의하면, 그 결과는 실재가 된다(If men define situations as real, they are real in their consequences)" — 사회학자 <strong>W. I. Thomas</strong>(1928)의 유명한 정리다. 본문 ②번 문장의 "각자의 해석이 주관적 현실이 된다"가 바로 이 정리의 핵심이다. 우리가 실제로 어떤 일이 일어났는지가 아니라, 우리가 그것을 어떻게 정의·해석하는지가 우리의 행동을 좌우한다.</p>
+
+<h4>3. 언어 — 가장 강력한 합의된 상징 체계</h4>
+<p>언어는 <strong>"합의된 상징"</strong> 중에서도 가장 정교한 체계다. 동일 언어 공동체는 단어 'fire'가 가리키는 대상·반응에 대해 무의식적으로 합의하고 있다. 그러나 그 합의 밖에 있는 사람(외국인, 어린아이, 다른 언어 사용자)에게는 같은 단어가 무의미한 소리에 불과하다. <strong>사피어-워프 가설(Sapir-Whorf Hypothesis)</strong>은 한 걸음 더 나아가, 우리가 사용하는 언어가 우리의 사고와 현실 인식 자체를 형성한다고 주장한다.</p>
+
+<h4>4. "Fire!" — 위급 상황의 표준 예시</h4>
+<p>본문이 든 "붐비는 극장에서의 'Fire!'" 예시는 사실 미국 법조계에서도 유명한 비유다. 1919년 미국 대법관 <strong>Oliver Wendell Holmes Jr.</strong>는 "표현의 자유라 해도 붐비는 극장에서 거짓으로 'Fire!'를 외칠 권리는 없다"고 판결하면서, 언어가 즉각적이고 동일한 행동 반응을 일으킬 수 있다는 점을 강조했다. 본문은 이 동일 반응을 <strong>"상징에 대한 공유된 의미"</strong>의 증거로 활용한다.</p>
+</div>
+</div>
+</div>
+
+<!-- ⑦ 변형문제 -->
+<div class="tab-content" id="p3-quiz">
+<div class="card">
+<h3>Practice Questions</h3>
+<div class="sub">5지선다 인터랙티브 + 서술형 2문항 (답 직접 작성)</div>
+
+<!-- Q1 주제추론 -->
+<div class="quiz-block">
+<div class="quiz-q"><span class="qtype">주제추론</span>1. 윗글의 주제로 가장 적절한 것은?</div>
+<ul class="quiz-opts" id="q3-1">
+<li onclick="check(3,1,1,false)"><span class="opt-num">①</span> 언어 학습이 사회적 관계에 미치는 영향</li>
+<li onclick="check(3,1,2,true)"><span class="opt-num">②</span> 상징(특히 언어)을 통해 형성·공유되는 주관적 현실</li>
+<li onclick="check(3,1,3,false)"><span class="opt-num">③</span> 영화관에서 안전사고를 예방하는 신호 체계</li>
+<li onclick="check(3,1,4,false)"><span class="opt-num">④</span> 다문화 사회에서 발생하는 의사소통 장애</li>
+<li onclick="check(3,1,5,false)"><span class="opt-num">⑤</span> 객관적 사실과 주관적 의견의 구분 기준</li>
+</ul>
+<div class="quiz-fb" id="fb-q3-1"></div>
+<button class="reset-btn" onclick="resetQuiz(3,1)">↺ 다시 풀기</button>
+</div>
+
+<!-- Q2 빈칸추론 -->
+<div class="quiz-block">
+<div class="quiz-q"><span class="qtype">빈칸추론</span>2. 다음 빈칸에 들어갈 말로 가장 적절한 것은?</div>
+<div class="quiz-passage">Subjective reality is acquired and shared through ____________ symbols, especially language. If a person shouts "Fire!" in a crowded movie theater … that language produces the same response in all of those who hear and understand it.</div>
+<ul class="quiz-opts" id="q3-2">
+<li onclick="check(3,2,1,false)"><span class="opt-num">①</span> personal</li>
+<li onclick="check(3,2,2,false)"><span class="opt-num">②</span> ancient</li>
+<li onclick="check(3,2,3,true)"><span class="opt-num">③</span> agreed-upon</li>
+<li onclick="check(3,2,4,false)"><span class="opt-num">④</span> unfamiliar</li>
+<li onclick="check(3,2,5,false)"><span class="opt-num">⑤</span> contradictory</li>
+</ul>
+<div class="quiz-fb" id="fb-q3-2"></div>
+<button class="reset-btn" onclick="resetQuiz(3,2)">↺ 다시 풀기</button>
+</div>
+
+<!-- Q3 어법 -->
+<div class="quiz-block">
+<div class="quiz-q"><span class="qtype">어법</span>3. 다음 중 어법상 어색한 것은?</div>
+<div class="quiz-passage">Symbols are instrumental in ①helping people derive meanings from social situations. … We often assume that ②what we consider to be "reality" is shared by others. … If a person shouts "Fire!" in a crowded movie theater, that language produces the same response in all of those ③who hear and understand it. … people who did not know the meaning of the word fire would not know ④what was the commotion about. … How people interpret the messages they receive and the situations they encounter ⑤becomes their subjective reality.</div>
+<ul class="quiz-opts" id="q3-3">
+<li onclick="check(3,3,1,false)"><span class="opt-num">①</span> helping</li>
+<li onclick="check(3,3,2,false)"><span class="opt-num">②</span> what</li>
+<li onclick="check(3,3,3,false)"><span class="opt-num">③</span> who</li>
+<li onclick="check(3,3,4,true)"><span class="opt-num">④</span> what was the commotion → what the commotion was</li>
+<li onclick="check(3,3,5,false)"><span class="opt-num">⑤</span> becomes</li>
+</ul>
+<div class="quiz-fb" id="fb-q3-3"></div>
+<button class="reset-btn" onclick="resetQuiz(3,3)">↺ 다시 풀기</button>
+</div>
+
+<!-- Q4 내용불일치 -->
+<div class="quiz-block">
+<div class="quiz-q"><span class="qtype">내용불일치</span>4. 윗글의 내용과 일치하지 <u>않는</u> 것은?</div>
+<ul class="quiz-opts" id="q3-4">
+<li onclick="check(3,4,1,false)"><span class="opt-num">①</span> 상징은 사람들이 사회적 상황에서 의미를 끌어내도록 돕는다.</li>
+<li onclick="check(3,4,2,false)"><span class="opt-num">②</span> 우리가 현실이라 여기는 것이 타인과 공유된다는 가정은 종종 부정확하다.</li>
+<li onclick="check(3,4,3,true)"><span class="opt-num">③</span> 주관적 현실은 개인 내면에만 존재하며 결코 공유되지 않는다.</li>
+<li onclick="check(3,4,4,false)"><span class="opt-num">④</span> 상징의 의미가 공유되지 않으면 혼란이 발생한다.</li>
+<li onclick="check(3,4,5,false)"><span class="opt-num">⑤</span> 메시지와 상황을 어떻게 해석하느냐가 행동에 강한 영향을 줄 수 있다.</li>
+</ul>
+<div class="quiz-fb" id="fb-q3-4"></div>
+<button class="reset-btn" onclick="resetQuiz(3,4)">↺ 다시 풀기</button>
+</div>
+
+<!-- Q5 글의순서 -->
+<div class="quiz-block">
+<div class="quiz-q"><span class="qtype">글의순서</span>5. 주어진 글 다음에 이어질 글의 순서로 가장 적절한 것은?</div>
+<div class="quiz-passage">
+<strong>[주어진 글]</strong> Symbols are instrumental in helping people derive meanings from social situations. In social encounters, each person's interpretation of a given situation becomes a subjective reality from that person's viewpoint.<br><br>
+<strong>(A)</strong> If a person shouts "Fire!" in a crowded movie theater, for example, that language produces the same response (attempting to escape) in all of those who hear and understand it.<br>
+<strong>(B)</strong> We often assume that what we consider to be "reality" is shared by others; however, this assumption is often incorrect. Subjective reality is acquired and shared through agreed-upon symbols, especially language.<br>
+<strong>(C)</strong> When people in a group do not share the same meaning for a given symbol, however, confusion results. How people interpret the messages they receive becomes their subjective reality and may strongly influence their behavior.
+</div>
+<ul class="quiz-opts" id="q3-5">
+<li onclick="check(3,5,1,false)"><span class="opt-num">①</span> (A) - (B) - (C)</li>
+<li onclick="check(3,5,2,false)"><span class="opt-num">②</span> (A) - (C) - (B)</li>
+<li onclick="check(3,5,3,true)"><span class="opt-num">③</span> (B) - (A) - (C)</li>
+<li onclick="check(3,5,4,false)"><span class="opt-num">④</span> (B) - (C) - (A)</li>
+<li onclick="check(3,5,5,false)"><span class="opt-num">⑤</span> (C) - (B) - (A)</li>
+</ul>
+<div class="quiz-fb" id="fb-q3-5"></div>
+<button class="reset-btn" onclick="resetQuiz(3,5)">↺ 다시 풀기</button>
+</div>
+
+<!-- 서술형 1 -->
+<div class="essay-block">
+<div class="essay-q">[서술형 1] 다음은 윗글의 핵심을 요약한 문장이다. 빈칸 (A), (B)에 들어갈 단어를 본문에서 찾아 쓰시오.</div>
+<div class="essay-cond">조건: 본문의 단어를 그대로 활용 · 각 한 단어</div>
+<div class="quiz-passage">Each person's interpretation of a situation becomes a <strong>(A) __________</strong> reality, which is acquired and shared through agreed-upon symbols — especially <strong>(B) __________</strong> — and may strongly influence their behavior.</div>
+<textarea class="essay-area" placeholder="(A): &#10;(B): "></textarea>
+<button class="essay-toggle" onclick="toggleAns(3,1)">모범답안 보기 ▼</button>
+<div class="essay-ans" id="ans3-1">
+<strong>(A)</strong> subjective &nbsp;|&nbsp; <strong>(B)</strong> language<br>
+<strong>해설:</strong> 본문 ②번 문장 "becomes a <em>subjective</em> reality"와 ④번 문장 "through agreed-upon symbols, especially <em>language</em>"에서 핵심 단어를 추출한다.
+</div>
+</div>
+
+<!-- 서술형 2 -->
+<div class="essay-block">
+<div class="essay-q">[서술형 2] 같은 상황(붐비는 극장에서 누군가 "Fire!"라고 외침)에서도 사람들의 반응이 달라질 수 있는 이유를 본문 근거를 들어 영어 완전한 문장으로 서술하시오.</div>
+<div class="essay-cond">조건: 완전한 영어 문장 · 35 단어 내외 · "meaning"과 "symbol" 두 단어 포함</div>
+<textarea class="essay-area" placeholder="여기에 답안을 작성하세요..."></textarea>
+<button class="essay-toggle" onclick="toggleAns(3,2)">모범답안 보기 ▼</button>
+<div class="essay-ans" id="ans3-2">
+<strong>모범답안:</strong> Because people who do not share the same meaning for a given symbol cannot interpret the situation in the same way; for example, those who do not know the meaning of the word "fire" would not understand what the commotion was about.<br><br>
+<strong>해설:</strong> 본문 ⑥번 문장 "When people in a group do not share the same meaning for a given symbol ~ confusion results ~ people who did not know the meaning of the word fire would not know what the commotion was about"을 재구성한 답안.
+</div>
+</div>
+
+</div>
+</div>
+
+</div>
+<!-- ============ 지문 3 끝 ============ -->
+
+<!-- ============ 지문 4: Depression Is Not One Disease ============ -->
+<div class="passage-block" id="p4">
+
+<div class="tabs">
+  <button class="tab active" onclick="showTab(4,'full')">① 전문</button>
+  <button class="tab" onclick="showTab(4,'analysis')">② 문장분석</button>
+  <button class="tab" onclick="showTab(4,'words')">③ 핵심단어·표현</button>
+  <button class="tab" onclick="showTab(4,'trans')">④ 전문해석</button>
+  <button class="tab" onclick="showTab(4,'theme')">⑤ 주제·요지</button>
+  <button class="tab" onclick="showTab(4,'bg')">⑥ 배경지식</button>
+  <button class="tab" onclick="showTab(4,'quiz')">⑦ 변형문제</button>
+</div>
+
+<!-- ① 전문 -->
+<div class="tab-content active" id="p4-full">
+<div class="card">
+<h3>Depression Is Not One Disease</h3>
+<div class="sub">우울증은 단일 질환이 아니라 증상들의 집합체이다</div>
+<div class="full-text">
+Depression is terrible, and it is common. Roughly one in seven people will experience at least one full-blown depressive episode in their lifetime. It is a tragedy on an individual and a societal level, yet we — and by we, I mean all of us, including doctors — struggle to grasp it. This is because depression is not one disease; it is a collection of symptoms that appears similar across sufferers, despite resulting from a melting pot of diverse causes and mechanisms. There is no single reason for depression: one person's depressive episode seems to clearly stem from recent life events, another from historic trauma and loss, yet another out of the blue, with no clear psychological or social cause whatsoever. There is also no one presentation of depression: in fact, there are 227 possible symptom combinations that meet the diagnostic criteria for major depressive disorder. Perhaps understandably, there is no one treatment for this condition, either. Antidepressants lead to improvement in roughly a third of patients, offer some kind of improvement in another third, while a final third remain completely unaffected.
+</div>
+</div>
+</div>
+
+<!-- ② 문장분석 -->
+<div class="tab-content" id="p4-analysis">
+<div class="card">
+<h3>Sentence Analysis</h3>
+<div class="sub">문장별 정밀 분석 · 직독직해 · 출제포인트</div>
+
+<div class="full-text-box">
+Depression is terrible, and it is common. Roughly one in seven people will experience at least one full-blown depressive episode in their lifetime. It is a tragedy on an individual and a societal level, yet we — and by we, I mean all of us, including doctors — struggle to grasp it. This is because depression is not one disease; it is a collection of symptoms that appears similar across sufferers, despite resulting from a melting pot of diverse causes and mechanisms. There is no single reason for depression: one person's depressive episode seems to clearly stem from recent life events, another from historic trauma and loss, yet another out of the blue, with no clear psychological or social cause whatsoever. There is also no one presentation of depression: in fact, there are 227 possible symptom combinations that meet the diagnostic criteria for major depressive disorder. Perhaps understandably, there is no one treatment for this condition, either. Antidepressants lead to improvement in roughly a third of patients, offer some kind of improvement in another third, while a final third remain completely unaffected.
+</div>
+
+<!-- 문장 1 -->
+<div class="sentence-block">
+<span class="sent-num">①</span>
+<div class="eng-box">Depression is terrible, and it is common.</div>
+<div class="slash">Depression is terrible, / and it is common.</div>
+<div class="literal">우울증은 끔찍하다 / 그리고 그것은 흔하다</div>
+<div class="grammar-list">
+<div class="grammar-item"><span class="gm-name">◆ 등위접속사 and로 두 절 병렬</span> <span class="gm-ex">▶ [Depression is terrible], and [it is common]</span> <span class="gm-pt">★ 두 개의 독립절이 and로 연결; 형용사 보어가 두 절의 핵심 정보 — 글 도입부에 주제어 두 측면 제시</span></div>
+<div class="grammar-item"><span class="gm-name">◆ 단문 두 개로 시작 (도입 기법)</span> <span class="gm-ex">▶ 짧고 강한 문장 → 독자 주의 집중</span> <span class="gm-pt">★ 학술적 글의 dramatic opening; 단호한 단정으로 글의 무게감을 부여 — 글의 톤 파악 단서</span></div>
+</div>
+</div>
+
+<!-- 문장 2 -->
+<div class="sentence-block">
+<span class="sent-num">②</span>
+<div class="eng-box">Roughly one in seven people will experience at least one full-blown depressive episode in their lifetime.</div>
+<div class="slash">Roughly one in seven people / will experience / at least one full-blown depressive episode / in their lifetime.</div>
+<div class="literal">대략 일곱 명 중 한 명은 / 경험할 것이다 / 최소한 한 번의 본격적인 우울증 삽화를 / 그들의 일생 동안</div>
+<div class="grammar-list">
+<div class="grammar-item"><span class="gm-name">◆ one in N (비율 표현)</span> <span class="gm-ex">▶ "one in seven people = 일곱 명 중 한 명"</span> <span class="gm-pt">★ 분수·비율의 관용 표현; one out of seven으로 환언 가능 — 어휘 빈출</span></div>
+<div class="grammar-item"><span class="gm-name">◆ 부사 roughly (대략, 약)</span> <span class="gm-ex">▶ Roughly one in seven ~</span> <span class="gm-pt">★ approximately / about과 동의; 수치 앞에서 어림 표현 — 어휘</span></div>
+<div class="grammar-item"><span class="gm-name">◆ 복합형용사 full-blown (완전한, 본격적인)</span> <span class="gm-ex">▶ a full-blown depressive episode</span> <span class="gm-pt">★ "완전히 진행된, 본격적인"; full-fledged와 동의 — 어휘 빈출</span></div>
+<div class="grammar-item"><span class="gm-name">◆ at least + 수량 (적어도)</span> <span class="gm-ex">▶ at least one full-blown depressive episode</span> <span class="gm-pt">★ at least vs at most; 최소·최대 수량 표현 — 영작·어휘 단골</span></div>
+</div>
+</div>
+
+<!-- 문장 3 -->
+<div class="sentence-block">
+<span class="sent-num">③</span>
+<div class="eng-box">It is a tragedy on an individual and a societal level, yet we — and by we, I mean all of us, including doctors — struggle to grasp it.</div>
+<div class="slash">It is a tragedy / on an individual and a societal level, / yet we / — and by we, I mean all of us, including doctors — / struggle / to grasp it.</div>
+<div class="literal">그것은 비극이다 / 개인적·사회적 차원에서 / 그러나 우리는 / — 그리고 '우리'는, 의사를 포함한 우리 모두를 의미한다 — / 애를 쓴다 / 그것을 파악하기 위해</div>
+<div class="grammar-list">
+<div class="grammar-item"><span class="gm-name">◆ 등위접속사 yet (그러나, ~에도 불구하고)</span> <span class="gm-ex">▶ ~ tragedy ~, yet we struggle ~</span> <span class="gm-pt">★ but과 동의의 등위접속사; 글의 핵심 반전 도입 — "비극이지만 이해 못함"의 모순 강조</span></div>
+<div class="grammar-item"><span class="gm-name">◆ 대시(—) 삽입 (저자 부연·정의)</span> <span class="gm-ex">▶ we — and by we, I mean all of us, including doctors —</span> <span class="gm-pt">★ 대시로 둘러싸인 삽입구로 we의 범위 정의; "by X, I mean Y = X라 함은 Y를 의미함" 자기 정의 — 학술적 글의 어조</span></div>
+<div class="grammar-item"><span class="gm-name">◆ struggle + to부정사</span> <span class="gm-ex">▶ struggle to grasp it</span> <span class="gm-pt">★ "~하기 위해 분투하다, ~하기를 어려워하다"; struggle to V 어법 빈출</span></div>
+<div class="grammar-item"><span class="gm-name">◆ including (전치사, ~을 포함하여)</span> <span class="gm-ex">▶ all of us, including doctors</span> <span class="gm-pt">★ 분사가 전치사화된 표현; included(후치)와 위치 구분 — 어법 출제</span></div>
+</div>
+</div>
+
+<!-- 문장 4 -->
+<div class="sentence-block">
+<span class="sent-num">④</span>
+<div class="eng-box">This is because depression is not one disease; it is a collection of symptoms that appears similar across sufferers, despite resulting from a melting pot of diverse causes and mechanisms.</div>
+<div class="slash">This is because / depression is not one disease; / it is a collection of symptoms / that appears similar / across sufferers, / despite resulting from / a melting pot of diverse causes and mechanisms.</div>
+<div class="literal">이는 ~ 때문이다 / 우울증은 하나의 질병이 아니기 / 그것은 증상들의 집합이다 / 비슷하게 나타나는 / 환자들 사이에서 / ~에서 비롯됨에도 불구하고 / 다양한 원인과 메커니즘의 혼합체</div>
+<div class="grammar-list">
+<div class="grammar-item"><span class="gm-name">◆ This is because + 절 (원인의 명사절)</span> <span class="gm-ex">▶ "이것은 ~이기 때문이다"</span> <span class="gm-pt">★ This is why + 결과 / This is because + 원인 — 두 구문 정확히 구분 어법 단골 출제</span></div>
+<div class="grammar-item"><span class="gm-name">◆ 관계대명사 that (주격, 단수 일치)</span> <span class="gm-ex">▶ a collection of symptoms [that <strong>appears</strong> similar]</span> <span class="gm-pt">★ 선행사는 a collection(단수) → 동사 appears 단수형; symptoms가 아닌 a collection에 일치 — 수일치 어법 핵심</span></div>
+<div class="grammar-item"><span class="gm-name">◆ despite + 동명사 (양보의 전치사)</span> <span class="gm-ex">▶ despite resulting from ~</span> <span class="gm-pt">★ despite는 전치사 → 동명사/명사; despite the fact that + 절 / although + 절과 구분 — 어법 출제</span></div>
+<div class="grammar-item"><span class="gm-name">◆ result from (자동사구, ~에서 비롯되다)</span> <span class="gm-ex">▶ resulting from a melting pot of ~</span> <span class="gm-pt">★ result from(원인) vs result in(결과) 구분 — 어휘 단골 함정 출제</span></div>
+<div class="grammar-item"><span class="gm-name">◆ a melting pot of (관용 비유)</span> <span class="gm-ex">▶ "~의 혼합체, 도가니"</span> <span class="gm-pt">★ 다양한 요소가 섞인 상태를 비유 — 본문에서는 "다양한 원인의 혼합"의 의미</span></div>
+</div>
+</div>
+
+<!-- 문장 5 -->
+<div class="sentence-block">
+<span class="sent-num">⑤</span>
+<div class="eng-box">There is no single reason for depression: one person's depressive episode seems to clearly stem from recent life events, another from historic trauma and loss, yet another out of the blue, with no clear psychological or social cause whatsoever.</div>
+<div class="slash">There is no single reason for depression: / one person's depressive episode / seems to clearly stem / from recent life events, / another from historic trauma and loss, / yet another out of the blue, / with no clear psychological or social cause whatsoever.</div>
+<div class="literal">우울증의 단일한 원인은 없다 / 어떤 사람의 우울증 삽화는 / 분명히 ~에서 비롯되는 것 같다 / 최근의 생활 사건에서 / 또 다른 사람의 경우는 과거의 트라우마와 상실에서 / 또 다른 사람은 갑작스럽게 / 분명한 심리적·사회적 원인이 전혀 없이</div>
+<div class="grammar-list">
+<div class="grammar-item"><span class="gm-name">◆ 콜론(:) 부연·구체화</span> <span class="gm-ex">▶ no single reason : 세 가지 사례 나열</span> <span class="gm-pt">★ 콜론 뒤에 앞 명제의 구체적 내용; "즉, ~" — 글 구조 핵심 단서</span></div>
+<div class="grammar-item"><span class="gm-name">◆ seem + to부정사</span> <span class="gm-ex">▶ seems to clearly stem from ~</span> <span class="gm-pt">★ "~인 것 같다"; to부정사 사이에 부사 clearly가 들어간 분리 부정사 — 어법 출제</span></div>
+<div class="grammar-item"><span class="gm-name">◆ 생략 구문 (대구 표현)</span> <span class="gm-ex">▶ another [seems to stem] from historic trauma, yet another [seems to stem] out of the blue</span> <span class="gm-pt">★ 반복되는 동사구 생략; 대구 구조로 세 사례 병렬 — 어법·구조 빈출</span></div>
+<div class="grammar-item"><span class="gm-name">◆ out of the blue (관용 표현)</span> <span class="gm-ex">▶ "갑작스럽게, 뜻밖에"</span> <span class="gm-pt">★ "푸른 하늘에서 (벼락이 떨어지듯)" 어원의 관용구; suddenly / unexpectedly와 동의 — 어휘 빈출</span></div>
+<div class="grammar-item"><span class="gm-name">◆ whatsoever (전혀, 조금도)</span> <span class="gm-ex">▶ no clear ~ cause whatsoever</span> <span class="gm-pt">★ 부정문 끝에서 강조; "전혀 ~없다"; at all과 동의 — 어휘</span></div>
+</div>
+</div>
+
+<!-- 문장 6 -->
+<div class="sentence-block">
+<span class="sent-num">⑥</span>
+<div class="eng-box">There is also no one presentation of depression: in fact, there are 227 possible symptom combinations that meet the diagnostic criteria for major depressive disorder.</div>
+<div class="slash">There is also no one presentation of depression: / in fact, / there are 227 possible symptom combinations / that meet the diagnostic criteria / for major depressive disorder.</div>
+<div class="literal">우울증의 단일한 발현 형태도 없다 / 사실 / 227가지 가능한 증상 조합이 있다 / 진단 기준을 충족시키는 / 주요 우울 장애의</div>
+<div class="grammar-list">
+<div class="grammar-item"><span class="gm-name">◆ There is/are + 명사 (존재 구문)</span> <span class="gm-ex">▶ There is no one presentation / There are 227 combinations</span> <span class="gm-pt">★ 뒤에 오는 명사의 수에 동사 일치; no one presentation(단수) → is, 227 combinations(복수) → are — 어법 단골</span></div>
+<div class="grammar-item"><span class="gm-name">◆ 부사 also (또한, 마찬가지로)</span> <span class="gm-ex">▶ There is <strong>also</strong> no one presentation ~</span> <span class="gm-pt">★ 앞 문장의 "no single reason"과 평행 — 글의 흐름 연결 단서; 두 번째 측면 도입</span></div>
+<div class="grammar-item"><span class="gm-name">◆ 관계대명사 that + 복수 일치</span> <span class="gm-ex">▶ combinations [that <strong>meet</strong> the diagnostic criteria]</span> <span class="gm-pt">★ 선행사 combinations(복수) → meet (복수동사); 수일치 어법 핵심</span></div>
+<div class="grammar-item"><span class="gm-name">◆ meet (자동사·타동사 모두 — '충족시키다')</span> <span class="gm-ex">▶ meet the diagnostic criteria = "진단 기준을 충족시키다"</span> <span class="gm-pt">★ satisfy / fulfill과 동의의 어휘적 의미 — 어휘 빈출</span></div>
+</div>
+</div>
+
+<!-- 문장 7 -->
+<div class="sentence-block">
+<span class="sent-num">⑦</span>
+<div class="eng-box">Perhaps understandably, there is no one treatment for this condition, either.</div>
+<div class="slash">Perhaps understandably, / there is no one treatment / for this condition, / either.</div>
+<div class="literal">아마도 이해할 만하게 / 단일한 치료법은 없다 / 이 질환에 대한 / 또한</div>
+<div class="grammar-list">
+<div class="grammar-item"><span class="gm-name">◆ 부사 두 개 연속 (부사 + 부사)</span> <span class="gm-ex">▶ Perhaps understandably, ~</span> <span class="gm-pt">★ Perhaps가 understandably를 수식; "아마도 이해할 만하게" — 문두 부사 어법</span></div>
+<div class="grammar-item"><span class="gm-name">◆ 부정문 + either (~도 또한 아니다)</span> <span class="gm-ex">▶ no one treatment for this condition, either</span> <span class="gm-pt">★ 부정문 끝의 either = "또한 ~없다"; 긍정문의 too와 대조 — 어법 빈출 함정</span></div>
+<div class="grammar-item"><span class="gm-name">◆ 글의 흐름 연결: 'no ~' 패턴 반복</span> <span class="gm-ex">▶ ⑤ no single reason → ⑥ no one presentation → ⑦ no one treatment</span> <span class="gm-pt">★ 세 측면(원인·증상·치료) 모두 "단일하지 않음"이 글 전체의 핵심 주장 — 글 구조 파악 핵심</span></div>
+</div>
+</div>
+
+<!-- 문장 8 -->
+<div class="sentence-block">
+<span class="sent-num">⑧</span>
+<div class="eng-box">Antidepressants lead to improvement in roughly a third of patients, offer some kind of improvement in another third, while a final third remain completely unaffected.</div>
+<div class="slash">Antidepressants / lead to improvement / in roughly a third of patients, / offer some kind of improvement / in another third, / while a final third / remain completely unaffected.</div>
+<div class="literal">항우울제는 / 호전을 가져온다 / 대략 환자의 1/3에게 / 어느 정도의 호전을 제공한다 / 또 다른 1/3에게 / 반면 마지막 1/3은 / 완전히 영향을 받지 않은 채로 남는다</div>
+<div class="grammar-list">
+<div class="grammar-item"><span class="gm-name">◆ 본동사 두 개 병렬 (콤마로 연결)</span> <span class="gm-ex">▶ Antidepressants [lead to ~], [offer ~] ~</span> <span class="gm-pt">★ 주어 Antidepressants에 두 동사가 콤마로 병렬; 시제·형태 일치 어법 출제</span></div>
+<div class="grammar-item"><span class="gm-name">◆ lead to + 명사 (~을 초래하다)</span> <span class="gm-ex">▶ lead to improvement = "호전으로 이어지다"</span> <span class="gm-pt">★ 자동사 + 전치사 to; result in / cause와 동의 — 어휘 빈출</span></div>
+<div class="grammar-item"><span class="gm-name">◆ 대조의 접속사 while</span> <span class="gm-ex">▶ ~ , while a final third remain ~</span> <span class="gm-pt">★ "반면에 ~" 대조; 시간(~하는 동안)이 아닌 대조 의미 구분 — 어법 단골</span></div>
+<div class="grammar-item"><span class="gm-name">◆ 분수 + of + 명사 수일치</span> <span class="gm-ex">▶ a final third <strong>remain</strong> unaffected</span> <span class="gm-pt">★ 분수 + of + 복수명사 → 동사 복수; a final third (of patients) — 어법 핵심</span></div>
+<div class="grammar-item"><span class="gm-name">◆ remain + 형용사 (상태 유지)</span> <span class="gm-ex">▶ remain completely unaffected</span> <span class="gm-pt">★ 2형식 동사 remain + 보어(형용사); be remained 형태는 오류 — 어법 출제</span></div>
+</div>
+</div>
+
+</div>
+</div>
+
+<!-- ③ 핵심단어·표현 -->
+<div class="tab-content" id="p4-words">
+<div class="card">
+<h3>Key Vocabulary</h3>
+<div class="sub">수능·내신 빈출 어휘 및 핵심 표현</div>
+<div class="word-grid">
+<div class="word-row"><div class="word-en">depression</div><div class="word-ko">우울증</div><div class="word-pos">n.</div><div class="word-deriv">depressive (adj.), depress (v.)</div></div>
+<div class="word-row"><div class="word-en">roughly</div><div class="word-ko">대략, 약</div><div class="word-pos">adv.</div><div class="word-deriv">rough (adj.)</div></div>
+<div class="word-row"><div class="word-en">full-blown</div><div class="word-ko">본격적인, 완전히 진행된</div><div class="word-pos">adj.</div><div class="word-deriv">—</div></div>
+<div class="word-row"><div class="word-en">episode</div><div class="word-ko">삽화, 일화</div><div class="word-pos">n.</div><div class="word-deriv">episodic (adj.)</div></div>
+<div class="word-row"><div class="word-en">tragedy</div><div class="word-ko">비극</div><div class="word-pos">n.</div><div class="word-deriv">tragic (adj.)</div></div>
+<div class="word-row"><div class="word-en">societal</div><div class="word-ko">사회의</div><div class="word-pos">adj.</div><div class="word-deriv">society (n.), social (adj.)</div></div>
+<div class="word-row"><div class="word-en">grasp</div><div class="word-ko">파악하다, 이해하다</div><div class="word-pos">v.</div><div class="word-deriv">—</div></div>
+<div class="word-row"><div class="word-en">collection</div><div class="word-ko">집합, 모음</div><div class="word-pos">n.</div><div class="word-deriv">collect (v.)</div></div>
+<div class="word-row"><div class="word-en">symptom</div><div class="word-ko">증상</div><div class="word-pos">n.</div><div class="word-deriv">symptomatic (adj.)</div></div>
+<div class="word-row"><div class="word-en">sufferer</div><div class="word-ko">환자, 고통받는 사람</div><div class="word-pos">n.</div><div class="word-deriv">suffer (v.)</div></div>
+<div class="word-row"><div class="word-en">melting pot</div><div class="word-ko">혼합체, 도가니</div><div class="word-pos">n.phr.</div><div class="word-deriv">—</div></div>
+<div class="word-row"><div class="word-en">mechanism</div><div class="word-ko">기제, 작동 원리</div><div class="word-pos">n.</div><div class="word-deriv">mechanical (adj.)</div></div>
+<div class="word-row"><div class="word-en">stem from</div><div class="word-ko">~에서 비롯되다</div><div class="word-pos">v.phr.</div><div class="word-deriv">—</div></div>
+<div class="word-row"><div class="word-en">out of the blue</div><div class="word-ko">갑작스럽게, 뜻밖에</div><div class="word-pos">idiom</div><div class="word-deriv">—</div></div>
+<div class="word-row"><div class="word-en">whatsoever</div><div class="word-ko">전혀, 조금도</div><div class="word-pos">adv.</div><div class="word-deriv">—</div></div>
+<div class="word-row"><div class="word-en">presentation</div><div class="word-ko">발현 (형태), 나타남</div><div class="word-pos">n.</div><div class="word-deriv">present (v.)</div></div>
+<div class="word-row"><div class="word-en">diagnostic criteria</div><div class="word-ko">진단 기준</div><div class="word-pos">n.phr.</div><div class="word-deriv">diagnose (v.), diagnosis (n.)</div></div>
+<div class="word-row"><div class="word-en">major depressive disorder</div><div class="word-ko">주요 우울 장애</div><div class="word-pos">n.phr.</div><div class="word-deriv">—</div></div>
+<div class="word-row"><div class="word-en">antidepressant</div><div class="word-ko">항우울제</div><div class="word-pos">n.</div><div class="word-deriv">depressant (n.)</div></div>
+<div class="word-row"><div class="word-en">unaffected</div><div class="word-ko">영향받지 않은</div><div class="word-pos">adj.</div><div class="word-deriv">affect (v.), affected (adj.)</div></div>
+</div>
+</div>
+</div>
+
+<!-- ④ 전문해석 -->
+<div class="tab-content" id="p4-trans">
+<div class="card">
+<h3>Translation</h3>
+<div class="sub">자연스러운 한국어 의역</div>
+<div class="translation">
+우울증은 끔찍하며, 또한 흔하다. 대략 일곱 명 중 한 명은 일생 동안 적어도 한 번 본격적인 우울증 삽화를 경험하게 된다. 우울증은 개인적·사회적 차원 모두에서 비극이지만, 우리는 — 여기서 '우리'는 의사를 포함한 우리 모두를 가리킨다 — 그것을 제대로 이해하는 데 어려움을 겪는다. 이는 우울증이 단일한 질병이 아니기 때문이다. 그것은 다양한 원인과 기제(메커니즘)의 혼합체에서 비롯됨에도 불구하고 환자들 사이에서 비슷하게 나타나는 증상들의 집합이다. 우울증의 단일한 원인은 없다. 어떤 사람의 우울증 삽화는 최근의 생활 사건에서 분명히 비롯되는 듯 보이고, 또 다른 사람의 경우에는 오래된 트라우마와 상실에서, 또 어떤 사람의 경우에는 명확한 심리적·사회적 원인 전혀 없이 갑작스럽게 나타난다. 또한 우울증의 단일한 발현 형태도 없다. 사실 주요 우울 장애의 진단 기준을 충족시키는 증상 조합은 227가지나 가능하다. 아마 이해할 만하게도, 이 질환에 대한 단일한 치료법 또한 없다. 항우울제는 대략 환자의 1/3에게 호전을 가져오고, 또 다른 1/3에게는 어느 정도의 호전을 제공하지만, 마지막 1/3은 완전히 영향을 받지 않은 채로 남는다.
+</div>
+</div>
+</div>
+
+<!-- ⑤ 주제·요지 -->
+<div class="tab-content" id="p4-theme">
+<div class="card">
+<h3>Theme &amp; Main Idea</h3>
+<div class="sub">주제 · 요지 · 글의 구조</div>
+
+<div class="theme-box">
+<div class="theme-label">TOPIC 주제</div>
+<div class="theme-content">단일 질환이 아닌 '증상의 집합체'로서의 우울증</div>
+</div>
+
+<div class="theme-box">
+<div class="theme-label">MAIN IDEA 요지</div>
+<div class="theme-content">우울증은 단일한 질병이 아니라 다양한 원인과 기제에서 비롯되는 증상들의 집합이며, 그렇기 때문에 단일한 원인·발현 형태·치료법이 존재하지 않고 항우울제 효과 또한 환자에 따라 크게 다르다.</div>
+</div>
+
+<div class="theme-box">
+<div class="theme-label">STRUCTURE 구조 흐름</div>
+<div class="structure-flow">
+<div class="flow-step"><span class="step-num">① 도입</span>우울증은 끔찍하고 흔하며 일곱 명 중 한 명이 경험</div>
+<div class="flow-step"><span class="step-num">② 핵심 주장</span>의사도 이해 못함 → 단일 질환이 아닌 증상들의 집합</div>
+<div class="flow-step"><span class="step-num">③ 세 측면</span>단일 원인 X / 단일 발현 X (227 조합) / 단일 치료 X</div>
+<div class="flow-step"><span class="step-num">④ 결론·근거</span>항우울제 효과 1/3·1/3·1/3 — 환자별 큰 차이</div>
+</div>
+</div>
+</div>
+</div>
+
+<!-- ⑥ 배경지식 -->
+<div class="tab-content" id="p4-bg">
+<div class="card">
+<h3>Background Knowledge</h3>
+<div class="sub">지문 이해를 돕는 배경 지식</div>
+<div class="background">
+<h4>1. Major Depressive Disorder (주요 우울 장애)와 DSM-5</h4>
+<p>본문이 언급하는 <strong>"major depressive disorder(주요 우울 장애)"</strong>는 미국정신의학회(APA)가 출간하는 <strong>DSM-5(정신질환 진단 및 통계 편람, 5판)</strong>의 공식 진단명이다. 9개의 진단 기준 중 5개 이상이 2주 이상 지속되어야 진단된다. 이 9개 중 5개를 고르는 조합이 수학적으로 <strong>9C5 = 126</strong>이지만, 일부 증상이 여러 하위 유형(증가/감소 등)을 가지므로 본문의 <strong>"227가지 가능한 증상 조합"</strong> 수치가 도출된다.</p>
+
+<h4>2. Heterogeneity (이질성) — 본문의 핵심 학문 용어</h4>
+<p>현대 정신의학에서 우울증의 가장 큰 문제는 <strong>이질성(heterogeneity)</strong>이다. 같은 진단명을 받은 두 환자가 완전히 다른 증상·원인·치료 반응을 보일 수 있다는 뜻이다. 본문이 강조한 "다양한 원인의 melting pot"이라는 표현은 이 학문적 용어를 비유적으로 표현한 것이다. 이 때문에 최근 학계는 우울증을 단일 질환이 아닌 <strong>"우울증 스펙트럼(depressive spectrum)"</strong>으로 봐야 한다고 주장한다.</p>
+
+<h4>3. STAR*D Study와 1/3·1/3·1/3 통계</h4>
+<p>본문의 "항우울제 효과 1/3·1/3·1/3" 수치는 미국 NIMH(국립정신건강연구원)가 수행한 대규모 임상 연구 <strong>STAR*D Study(2006)</strong>의 결과와 일치한다. 약 4,000명의 우울증 환자를 대상으로 한 이 연구에서, <strong>1차 항우울제로 완전 회복(remission)에 도달한 환자는 약 30%</strong>에 불과했고, 부분 호전 30%, 그리고 약 1/3은 거의 효과가 없었다. 이 결과가 현대 정신의학이 "personalized medicine(개인 맞춤형 의학)"으로 이동한 출발점이 되었다.</p>
+
+<h4>4. 우울증의 원인 다양성 — 생물·심리·사회 모델</h4>
+<p>현대 정신의학은 <strong>"생물심리사회 모델(biopsychosocial model)"</strong>로 우울증을 설명한다. (1) <strong>생물학적</strong>: 세로토닌·도파민 등 신경전달물질 불균형, 유전적 취약성; (2) <strong>심리적</strong>: 부정적 사고 패턴, 학습된 무력감, 과거 트라우마; (3) <strong>사회적</strong>: 사회적 고립, 경제적 스트레스, 인간관계. 본문이 언급한 "최근 생활 사건 / 과거 트라우마 / 갑작스러운 발병" 세 유형은 이 세 차원이 각기 다른 비중으로 작용한 사례를 보여준다.</p>
+</div>
+</div>
+</div>
+
+<!-- ⑦ 변형문제 -->
+<div class="tab-content" id="p4-quiz">
+<div class="card">
+<h3>Practice Questions</h3>
+<div class="sub">5지선다 인터랙티브 + 서술형 2문항 (답 직접 작성)</div>
+
+<!-- Q1 주제추론 -->
+<div class="quiz-block">
+<div class="quiz-q"><span class="qtype">주제추론</span>1. 윗글의 주제로 가장 적절한 것은?</div>
+<ul class="quiz-opts" id="q4-1">
+<li onclick="check(4,1,1,false)"><span class="opt-num">①</span> 항우울제 복용 시 주의해야 할 부작용</li>
+<li onclick="check(4,1,2,false)"><span class="opt-num">②</span> 우울증 예방을 위한 생활 습관 개선법</li>
+<li onclick="check(4,1,3,true)"><span class="opt-num">③</span> 단일 질환이 아닌 다양한 증상의 집합으로서의 우울증</li>
+<li onclick="check(4,1,4,false)"><span class="opt-num">④</span> 우울증 환자 수의 사회·경제적 영향</li>
+<li onclick="check(4,1,5,false)"><span class="opt-num">⑤</span> 정신 건강 분야 진단 기준의 역사적 발전</li>
+</ul>
+<div class="quiz-fb" id="fb-q4-1"></div>
+<button class="reset-btn" onclick="resetQuiz(4,1)">↺ 다시 풀기</button>
+</div>
+
+<!-- Q2 빈칸추론 -->
+<div class="quiz-block">
+<div class="quiz-q"><span class="qtype">빈칸추론</span>2. 다음 빈칸에 들어갈 말로 가장 적절한 것은?</div>
+<div class="quiz-passage">This is because depression is not one disease; it is a ____________ of symptoms that appears similar across sufferers, despite resulting from a melting pot of diverse causes and mechanisms.</div>
+<ul class="quiz-opts" id="q4-2">
+<li onclick="check(4,2,1,false)"><span class="opt-num">①</span> rejection</li>
+<li onclick="check(4,2,2,true)"><span class="opt-num">②</span> collection</li>
+<li onclick="check(4,2,3,false)"><span class="opt-num">③</span> recovery</li>
+<li onclick="check(4,2,4,false)"><span class="opt-num">④</span> elimination</li>
+<li onclick="check(4,2,5,false)"><span class="opt-num">⑤</span> isolation</li>
+</ul>
+<div class="quiz-fb" id="fb-q4-2"></div>
+<button class="reset-btn" onclick="resetQuiz(4,2)">↺ 다시 풀기</button>
+</div>
+
+<!-- Q3 어법 -->
+<div class="quiz-block">
+<div class="quiz-q"><span class="qtype">어법</span>3. 다음 중 어법상 어색한 것은?</div>
+<div class="quiz-passage">This is because depression is not one disease; it is a collection of symptoms ①that appears similar across sufferers, ②despite resulting from a melting pot of diverse causes and mechanisms. … There are 227 possible symptom combinations ③that meet the diagnostic criteria for major depressive disorder. … Antidepressants ④lead to improvement in roughly a third of patients, offer some kind of improvement in another third, while a final third ⑤remains completely unaffected.</div>
+<ul class="quiz-opts" id="q4-3">
+<li onclick="check(4,3,1,false)"><span class="opt-num">①</span> that appears</li>
+<li onclick="check(4,3,2,false)"><span class="opt-num">②</span> despite resulting</li>
+<li onclick="check(4,3,3,false)"><span class="opt-num">③</span> that meet</li>
+<li onclick="check(4,3,4,false)"><span class="opt-num">④</span> lead</li>
+<li onclick="check(4,3,5,true)"><span class="opt-num">⑤</span> remains → remain</li>
+</ul>
+<div class="quiz-fb" id="fb-q4-3"></div>
+<button class="reset-btn" onclick="resetQuiz(4,3)">↺ 다시 풀기</button>
+</div>
+
+<!-- Q4 내용불일치 -->
+<div class="quiz-block">
+<div class="quiz-q"><span class="qtype">내용불일치</span>4. 윗글의 내용과 일치하지 <u>않는</u> 것은?</div>
+<ul class="quiz-opts" id="q4-4">
+<li onclick="check(4,4,1,false)"><span class="opt-num">①</span> 대략 일곱 명 중 한 명은 일생 동안 본격적인 우울증 삽화를 경험한다.</li>
+<li onclick="check(4,4,2,false)"><span class="opt-num">②</span> 우울증은 다양한 원인과 기제에서 비롯되어도 환자들 사이에서 유사하게 나타난다.</li>
+<li onclick="check(4,4,3,false)"><span class="opt-num">③</span> 어떤 사람의 우울증은 분명한 심리·사회적 원인 없이도 발현될 수 있다.</li>
+<li onclick="check(4,4,4,true)"><span class="opt-num">④</span> 주요 우울 장애의 진단 기준을 충족하는 증상 조합은 단 한 가지로 정해져 있다.</li>
+<li onclick="check(4,4,5,false)"><span class="opt-num">⑤</span> 항우울제 복용 환자 중 마지막 1/3은 완전히 영향을 받지 않는다.</li>
+</ul>
+<div class="quiz-fb" id="fb-q4-4"></div>
+<button class="reset-btn" onclick="resetQuiz(4,4)">↺ 다시 풀기</button>
+</div>
+
+<!-- Q5 글의순서 -->
+<div class="quiz-block">
+<div class="quiz-q"><span class="qtype">글의순서</span>5. 주어진 글 다음에 이어질 글의 순서로 가장 적절한 것은?</div>
+<div class="quiz-passage">
+<strong>[주어진 글]</strong> Depression is terrible, and it is common. Roughly one in seven people will experience at least one full-blown depressive episode in their lifetime.<br><br>
+<strong>(A)</strong> There is no single reason for depression: one person's depressive episode seems to stem from recent life events, another from historic trauma and loss, yet another out of the blue. There is also no one presentation of depression: in fact, there are 227 possible symptom combinations.<br>
+<strong>(B)</strong> It is a tragedy on an individual and a societal level, yet we — including doctors — struggle to grasp it. This is because depression is not one disease; it is a collection of symptoms that appears similar across sufferers, despite resulting from a melting pot of diverse causes.<br>
+<strong>(C)</strong> Perhaps understandably, there is no one treatment for this condition, either. Antidepressants lead to improvement in roughly a third of patients, offer some kind of improvement in another third, while a final third remain completely unaffected.
+</div>
+<ul class="quiz-opts" id="q4-5">
+<li onclick="check(4,5,1,false)"><span class="opt-num">①</span> (A) - (B) - (C)</li>
+<li onclick="check(4,5,2,false)"><span class="opt-num">②</span> (A) - (C) - (B)</li>
+<li onclick="check(4,5,3,true)"><span class="opt-num">③</span> (B) - (A) - (C)</li>
+<li onclick="check(4,5,4,false)"><span class="opt-num">④</span> (B) - (C) - (A)</li>
+<li onclick="check(4,5,5,false)"><span class="opt-num">⑤</span> (C) - (B) - (A)</li>
+</ul>
+<div class="quiz-fb" id="fb-q4-5"></div>
+<button class="reset-btn" onclick="resetQuiz(4,5)">↺ 다시 풀기</button>
+</div>
+
+<!-- 서술형 1 -->
+<div class="essay-block">
+<div class="essay-q">[서술형 1] 다음은 윗글의 핵심을 요약한 문장이다. 빈칸 (A), (B)에 들어갈 단어를 본문에서 찾아 쓰시오.</div>
+<div class="essay-cond">조건: 본문의 단어를 그대로 활용 · 각 한 단어</div>
+<div class="quiz-passage">Depression is not one <strong>(A) __________</strong> but a collection of symptoms; because it results from a melting pot of diverse causes and mechanisms, there is no single reason, no single presentation, and no single <strong>(B) __________</strong> for it.</div>
+<textarea class="essay-area" placeholder="(A): &#10;(B): "></textarea>
+<button class="essay-toggle" onclick="toggleAns(4,1)">모범답안 보기 ▼</button>
+<div class="essay-ans" id="ans4-1">
+<strong>(A)</strong> disease &nbsp;|&nbsp; <strong>(B)</strong> treatment<br>
+<strong>해설:</strong> 본문 ④번 문장 "depression is not one <em>disease</em>"와 ⑦번 문장 "there is no one <em>treatment</em> for this condition"에서 핵심 단어를 추출한다.
+</div>
+</div>
+
+<!-- 서술형 2 -->
+<div class="essay-block">
+<div class="essay-q">[서술형 2] 항우울제의 효과가 환자에 따라 어떻게 달라지는지 본문 근거를 바탕으로 영어 완전한 문장으로 서술하시오.</div>
+<div class="essay-cond">조건: 완전한 영어 문장 · 30 단어 내외 · "third"와 "improvement" 두 단어 포함</div>
+<textarea class="essay-area" placeholder="여기에 답안을 작성하세요..."></textarea>
+<button class="essay-toggle" onclick="toggleAns(4,2)">모범답안 보기 ▼</button>
+<div class="essay-ans" id="ans4-2">
+<strong>모범답안:</strong> Antidepressants bring full improvement to about one third of patients and some improvement to another third, while the final third remain completely unaffected by the medication.<br><br>
+<strong>해설:</strong> 본문 ⑧번 문장의 1/3·1/3·1/3 효과 구도를 살린 답안. "lead to improvement / offer some kind of improvement / remain completely unaffected"의 세 단계 차별을 명확히 드러내야 함.
+</div>
+</div>
+
+</div>
+</div>
+
+</div>
+<!-- ============ 지문 4 끝 ============ -->
+
+<!-- ============ 지문 5: Analogies in Philosophy ============ -->
+<div class="passage-block" id="p5">
+
+<div class="tabs">
+  <button class="tab active" onclick="showTab(5,'full')">① 전문</button>
+  <button class="tab" onclick="showTab(5,'analysis')">② 문장분석</button>
+  <button class="tab" onclick="showTab(5,'words')">③ 핵심단어·표현</button>
+  <button class="tab" onclick="showTab(5,'trans')">④ 전문해석</button>
+  <button class="tab" onclick="showTab(5,'theme')">⑤ 주제·요지</button>
+  <button class="tab" onclick="showTab(5,'bg')">⑥ 배경지식</button>
+  <button class="tab" onclick="showTab(5,'quiz')">⑦ 변형문제</button>
+</div>
+
+<!-- ① 전문 -->
+<div class="tab-content active" id="p5-full">
+<div class="card">
+<h3>Analogies in Philosophy</h3>
+<div class="sub">비유의 두 가지 기능 — 예시인가, 논증의 일부인가</div>
+<div class="full-text">
+Analogies can serve two different functions in philosophy. Sometimes, as seems often the case in Plato, for example, they serve simply to illustrate. When Socrates compares the Good with the sun, he may simply be using the image of the sun to help bring to life his arguments about the Good. On other occasions, however, the analogy can be an integral part of an argument. Consider one of the most popular arguments for the existence of God, the 'argument from design', which has been advanced by many thinkers, from the ancient Stoics to British theologian William Paley. The argument holds that just as an artefact such as a watch implies the existence of an artisan, so the universe implies the existence of a divine creator. Here the analogy with the watch is not meant simply to illustrate a point. Rather, the analogy is supposed to show why we should conclude that the universe has a creator.
+</div>
+</div>
+</div>
+
+<!-- ② 문장분석 -->
+<div class="tab-content" id="p5-analysis">
+<div class="card">
+<h3>Sentence Analysis</h3>
+<div class="sub">문장별 정밀 분석 · 직독직해 · 출제포인트</div>
+
+<div class="full-text-box">
+Analogies can serve two different functions in philosophy. Sometimes, as seems often the case in Plato, for example, they serve simply to illustrate. When Socrates compares the Good with the sun, he may simply be using the image of the sun to help bring to life his arguments about the Good. On other occasions, however, the analogy can be an integral part of an argument. Consider one of the most popular arguments for the existence of God, the 'argument from design', which has been advanced by many thinkers, from the ancient Stoics to British theologian William Paley. The argument holds that just as an artefact such as a watch implies the existence of an artisan, so the universe implies the existence of a divine creator. Here the analogy with the watch is not meant simply to illustrate a point. Rather, the analogy is supposed to show why we should conclude that the universe has a creator.
+</div>
+
+<!-- 문장 1 -->
+<div class="sentence-block">
+<span class="sent-num">①</span>
+<div class="eng-box">Analogies can serve two different functions in philosophy.</div>
+<div class="slash">Analogies / can serve / two different functions / in philosophy.</div>
+<div class="literal">비유는 / 수행할 수 있다 / 두 가지 다른 기능을 / 철학에서</div>
+<div class="grammar-list">
+<div class="grammar-item"><span class="gm-name">◆ serve + 명사 (~의 역할을 하다)</span> <span class="gm-ex">▶ serve two different functions</span> <span class="gm-pt">★ serve as / serve to V와 함께 출제; "기능·역할을 하다" — 어휘 빈출</span></div>
+<div class="grammar-item"><span class="gm-name">◆ 글의 도입: Two-Part 구조 신호</span> <span class="gm-ex">▶ "two different functions" → 글이 두 부분으로 전개</span> <span class="gm-pt">★ 두 기능을 미리 예고하는 thesis statement; 글 전체 구조 단서 — 글 구조 파악</span></div>
+</div>
+</div>
+
+<!-- 문장 2 -->
+<div class="sentence-block">
+<span class="sent-num">②</span>
+<div class="eng-box">Sometimes, as seems often the case in Plato, for example, they serve simply to illustrate.</div>
+<div class="slash">Sometimes, / as seems often the case / in Plato, / for example, / they serve / simply / to illustrate.</div>
+<div class="literal">때때로 / ~이 종종 그러한 경우인 것처럼 / 플라톤에게 있어 / 예를 들어 / 그것들은 역할을 한다 / 단순히 / 예시를 들기 위해</div>
+<div class="grammar-list">
+<div class="grammar-item"><span class="gm-name">◆ as + 동사 (관계대명사적 as)</span> <span class="gm-ex">▶ as seems often the case in Plato</span> <span class="gm-pt">★ as가 앞 문장 전체를 선행사로 받는 관계대명사; "~이 그러하듯이" — 어법 단골</span></div>
+<div class="grammar-item"><span class="gm-name">◆ be the case (관용 표현, 사실이다)</span> <span class="gm-ex">▶ as seems often the case = "흔히 그러한 경우인 듯하다"</span> <span class="gm-pt">★ "사실이다, 그러한 경우다"의 관용; This is the case와 동일 — 어휘</span></div>
+<div class="grammar-item"><span class="gm-name">◆ serve + to부정사 (목적·기능)</span> <span class="gm-ex">▶ serve simply to illustrate</span> <span class="gm-pt">★ "단순히 예시를 들기 위한 역할을 한다"; to부정사가 목적 — 어법</span></div>
+</div>
+</div>
+
+<!-- 문장 3 -->
+<div class="sentence-block">
+<span class="sent-num">③</span>
+<div class="eng-box">When Socrates compares the Good with the sun, he may simply be using the image of the sun to help bring to life his arguments about the Good.</div>
+<div class="slash">When Socrates compares / the Good / with the sun, / he may simply be using / the image of the sun / to help / bring to life / his arguments / about the Good.</div>
+<div class="literal">소크라테스가 비교할 때 / 선(Good)을 / 태양과 / 그는 단순히 사용하고 있는 것일 수 있다 / 태양의 이미지를 / ~하는 것을 돕기 위해 / 생생하게 표현하는 것 / 그의 논증을 / 선에 대한</div>
+<div class="grammar-list">
+<div class="grammar-item"><span class="gm-name">◆ compare A with B (A와 B를 비교하다)</span> <span class="gm-ex">▶ compares the Good with the sun</span> <span class="gm-pt">★ compare A to B(비유)와 with B(비교) 미세한 의미차; 두 경우 모두 가능 — 어법 빈출</span></div>
+<div class="grammar-item"><span class="gm-name">◆ may + 진행형 (may be V-ing)</span> <span class="gm-ex">▶ may simply be using the image ~</span> <span class="gm-pt">★ "단순히 ~을 사용하고 있는 것일 수 있다"; 추측의 may + 진행 — 어법</span></div>
+<div class="grammar-item"><span class="gm-name">◆ help + (to) 동사원형 (5형식 변형)</span> <span class="gm-ex">▶ to help [bring to life ~]</span> <span class="gm-pt">★ help의 목적어 자리에 원형부정사; help (to) V — 어법 단골</span></div>
+<div class="grammar-item"><span class="gm-name">◆ bring ~ to life (관용 표현)</span> <span class="gm-ex">▶ bring to life his arguments = "그의 논증을 생생히 살리다"</span> <span class="gm-pt">★ "~에 생기를 불어넣다, 생생하게 만들다"; 목적어가 길어 to life가 앞으로 이동한 어순 — 어휘·어순 출제</span></div>
+</div>
+</div>
+
+<!-- 문장 4 -->
+<div class="sentence-block">
+<span class="sent-num">④</span>
+<div class="eng-box">On other occasions, however, the analogy can be an integral part of an argument.</div>
+<div class="slash">On other occasions, / however, / the analogy / can be / an integral part / of an argument.</div>
+<div class="literal">다른 경우에 / 그러나 / 비유는 / ~일 수 있다 / 필수적인 부분 / 논증의</div>
+<div class="grammar-list">
+<div class="grammar-item"><span class="gm-name">◆ On other occasions (대조 도입)</span> <span class="gm-ex">▶ "다른 경우에는" — 앞 사례(Plato)와 대조</span> <span class="gm-pt">★ Sometimes ~ / On other occasions ~ 의 대조 구조; 글 구조 핵심 단서</span></div>
+<div class="grammar-item"><span class="gm-name">◆ 삽입 부사 however (그러나)</span> <span class="gm-ex">▶ On other occasions, however, ~</span> <span class="gm-pt">★ 문장 중간 삽입; 콤마로 양옆 분리 — 어법·문장 부호 출제</span></div>
+<div class="grammar-item"><span class="gm-name">◆ integral (필수의, 본질적인)</span> <span class="gm-ex">▶ an integral part of ~</span> <span class="gm-pt">★ essential / indispensable과 동의; "~에 없어서는 안 될 부분" — 어휘 빈출</span></div>
+</div>
+</div>
+
+<!-- 문장 5 -->
+<div class="sentence-block">
+<span class="sent-num">⑤</span>
+<div class="eng-box">Consider one of the most popular arguments for the existence of God, the 'argument from design', which has been advanced by many thinkers, from the ancient Stoics to British theologian William Paley.</div>
+<div class="slash">Consider / one of the most popular arguments / for the existence of God, / the 'argument from design', / which has been advanced / by many thinkers, / from the ancient Stoics / to British theologian William Paley.</div>
+<div class="literal">고찰해 보라 / 가장 유명한 논증 중 하나를 / 신의 존재에 대한 / '설계 논증'이라는 / 그것은 ~에 의해 발전되어 왔다 / 많은 사상가들에 의해 / 고대 스토아 학파부터 / 영국 신학자 윌리엄 페일리까지</div>
+<div class="grammar-list">
+<div class="grammar-item"><span class="gm-name">◆ one of the + 최상급 + 복수명사</span> <span class="gm-ex">▶ one of the most popular arguments</span> <span class="gm-pt">★ "가장 ~한 것들 중 하나"; 최상급 + 복수명사 어법 핵심 — argument(s) 복수</span></div>
+<div class="grammar-item"><span class="gm-name">◆ 동격 콤마 (재진술)</span> <span class="gm-ex">▶ arguments ~, the 'argument from design', which ~</span> <span class="gm-pt">★ 콤마로 둘러싼 동격 명사구가 앞 명사를 재진술; 본문에서는 "설계 논증"으로 구체화 — 어법</span></div>
+<div class="grammar-item"><span class="gm-name">◆ 계속적 용법 관계대명사 which</span> <span class="gm-ex">▶ ~, which has been advanced ~</span> <span class="gm-pt">★ 콤마 + which = 계속적 용법; "그리고 그것은 ~"; that 사용 불가 — 어법 단골</span></div>
+<div class="grammar-item"><span class="gm-name">◆ 현재완료 수동태 (have been p.p.)</span> <span class="gm-ex">▶ has been advanced by many thinkers</span> <span class="gm-pt">★ "발전되어 왔다" 과거부터 현재까지의 지속·결과; 능동의 has advanced와 구분 — 어법 핵심</span></div>
+<div class="grammar-item"><span class="gm-name">◆ from A to B (범위)</span> <span class="gm-ex">▶ from the ancient Stoics to ~ William Paley</span> <span class="gm-pt">★ 시간·공간·정도의 범위; 본문에서는 사상가들의 시대적 범위 — 어휘</span></div>
+</div>
+</div>
+
+<!-- 문장 6 -->
+<div class="sentence-block">
+<span class="sent-num">⑥</span>
+<div class="eng-box">The argument holds that just as an artefact such as a watch implies the existence of an artisan, so the universe implies the existence of a divine creator.</div>
+<div class="slash">The argument holds / that / just as an artefact / such as a watch / implies the existence of an artisan, / so the universe / implies the existence of a divine creator.</div>
+<div class="literal">그 논증은 주장한다 / ~을 / 마치 인공물이 / 시계 같은 / 장인의 존재를 시사하듯이 / 마찬가지로 우주는 / 신성한 창조자의 존재를 시사한다</div>
+<div class="grammar-list">
+<div class="grammar-item"><span class="gm-name">◆ hold + that절 (주장하다)</span> <span class="gm-ex">▶ The argument holds that ~</span> <span class="gm-pt">★ "~라고 주장하다 / 견해를 가지다"; argue / claim / maintain과 동의 — 어휘 빈출</span></div>
+<div class="grammar-item"><span class="gm-name">◆ just as A, so B (~한 것처럼, 마찬가지로 ~)</span> <span class="gm-ex">▶ just as an artefact ~ implies ~, so the universe implies ~</span> <span class="gm-pt">★ 두 사실의 유사·대응 구조; 본문 비유 논증의 핵심 구문 — 어법·구조 단골</span></div>
+<div class="grammar-item"><span class="gm-name">◆ such as (예시 도입)</span> <span class="gm-ex">▶ an artefact such as a watch</span> <span class="gm-pt">★ "~와 같은"; for example / like와 동의; 앞 명사의 구체 예시 — 어휘</span></div>
+<div class="grammar-item"><span class="gm-name">◆ imply + 명사 (~을 시사하다)</span> <span class="gm-ex">▶ implies the existence of ~</span> <span class="gm-pt">★ "~을 함축·시사하다"; suggest / indicate와 동의 — 어휘 빈출</span></div>
+</div>
+</div>
+
+<!-- 문장 7 -->
+<div class="sentence-block">
+<span class="sent-num">⑦</span>
+<div class="eng-box">Here the analogy with the watch is not meant simply to illustrate a point.</div>
+<div class="slash">Here / the analogy with the watch / is not meant / simply / to illustrate a point.</div>
+<div class="literal">여기서 / 시계와의 비유는 / 의도된 것이 아니다 / 단순히 / 어떤 요점을 예시하기 위해</div>
+<div class="grammar-list">
+<div class="grammar-item"><span class="gm-name">◆ be meant to V (~하도록 의도되다)</span> <span class="gm-ex">▶ is not meant simply to illustrate</span> <span class="gm-pt">★ "~하기 위한 것이다"; mean to V의 수동형; be intended to V와 동의 — 어법 빈출</span></div>
+<div class="grammar-item"><span class="gm-name">◆ Here (문두 부사 + 정상 어순)</span> <span class="gm-ex">▶ Here the analogy ~ is not meant ~</span> <span class="gm-pt">★ Here가 강조로 문두에 와도 주어가 명사구일 때 정상 어순; 도치는 동사가 짧을 때만 — 어법 함정 출제</span></div>
+<div class="grammar-item"><span class="gm-name">◆ 부정의 위치 (not ~ simply)</span> <span class="gm-ex">▶ is not meant simply to illustrate (단순히 예시를 위한 것은 아니다)</span> <span class="gm-pt">★ not이 simply 앞에 위치 → "단순히 ~이 아닌(다른 목적이 더 있는)"의 의미 — 부분 부정/완전 부정 구분</span></div>
+</div>
+</div>
+
+<!-- 문장 8 -->
+<div class="sentence-block">
+<span class="sent-num">⑧</span>
+<div class="eng-box">Rather, the analogy is supposed to show why we should conclude that the universe has a creator.</div>
+<div class="slash">Rather, / the analogy / is supposed to show / why we should conclude / that the universe / has a creator.</div>
+<div class="literal">오히려 / 그 비유는 / ~을 보여 주기 위한 것이다 / 우리가 왜 결론지어야 하는지를 / ~을 / 우주가 / 창조자를 가진다는 것을</div>
+<div class="grammar-list">
+<div class="grammar-item"><span class="gm-name">◆ 대조 부사 Rather (오히려)</span> <span class="gm-ex">▶ Rather, the analogy is supposed to show ~</span> <span class="gm-pt">★ 앞 부정문에 이은 정정·강조; "(그게 아니라) 오히려" — 글의 흐름 전환 핵심 단서</span></div>
+<div class="grammar-item"><span class="gm-name">◆ be supposed to V (~하기로 되어 있다)</span> <span class="gm-ex">▶ is supposed to show ~</span> <span class="gm-pt">★ "~하기 위한 것이다, ~해야 한다"; be meant to와 유사 의미 — 어법·어휘 빈출</span></div>
+<div class="grammar-item"><span class="gm-name">◆ 의문사 why가 이끄는 명사절</span> <span class="gm-ex">▶ show [why we should conclude ~]</span> <span class="gm-pt">★ 간접의문문 어순: why + 주어 + 동사; show의 목적어 역할 — 어법</span></div>
+<div class="grammar-item"><span class="gm-name">◆ conclude + that절 (~라고 결론짓다)</span> <span class="gm-ex">▶ conclude that the universe has a creator</span> <span class="gm-pt">★ that 명사절이 conclude의 목적어; 절 안에 완전한 문장 — 어법 빈출</span></div>
+</div>
+</div>
+
+</div>
+</div>
+
+<!-- ③ 핵심단어·표현 -->
+<div class="tab-content" id="p5-words">
+<div class="card">
+<h3>Key Vocabulary</h3>
+<div class="sub">수능·내신 빈출 어휘 및 핵심 표현</div>
+<div class="word-grid">
+<div class="word-row"><div class="word-en">analogy</div><div class="word-ko">비유, 유추</div><div class="word-pos">n.</div><div class="word-deriv">analogous (adj.), analogically (adv.)</div></div>
+<div class="word-row"><div class="word-en">serve a function</div><div class="word-ko">기능을 수행하다</div><div class="word-pos">v.phr.</div><div class="word-deriv">function (n./v.)</div></div>
+<div class="word-row"><div class="word-en">illustrate</div><div class="word-ko">예시를 들다, 설명하다</div><div class="word-pos">v.</div><div class="word-deriv">illustration (n.), illustrative (adj.)</div></div>
+<div class="word-row"><div class="word-en">compare A with B</div><div class="word-ko">A를 B와 비교하다</div><div class="word-pos">v.phr.</div><div class="word-deriv">comparison (n.), comparable (adj.)</div></div>
+<div class="word-row"><div class="word-en">bring ~ to life</div><div class="word-ko">~을 생생하게 만들다</div><div class="word-pos">v.phr.</div><div class="word-deriv">—</div></div>
+<div class="word-row"><div class="word-en">argument</div><div class="word-ko">논증, 주장</div><div class="word-pos">n.</div><div class="word-deriv">argue (v.), argumentative (adj.)</div></div>
+<div class="word-row"><div class="word-en">integral</div><div class="word-ko">필수적인, 본질적인</div><div class="word-pos">adj.</div><div class="word-deriv">integrate (v.), integration (n.)</div></div>
+<div class="word-row"><div class="word-en">existence</div><div class="word-ko">존재</div><div class="word-pos">n.</div><div class="word-deriv">exist (v.), existent (adj.)</div></div>
+<div class="word-row"><div class="word-en">advance</div><div class="word-ko">발전시키다, 진전시키다</div><div class="word-pos">v.</div><div class="word-deriv">advancement (n.), advanced (adj.)</div></div>
+<div class="word-row"><div class="word-en">thinker</div><div class="word-ko">사상가</div><div class="word-pos">n.</div><div class="word-deriv">think (v.), thought (n.)</div></div>
+<div class="word-row"><div class="word-en">theologian</div><div class="word-ko">신학자</div><div class="word-pos">n.</div><div class="word-deriv">theology (n.), theological (adj.)</div></div>
+<div class="word-row"><div class="word-en">hold that ~</div><div class="word-ko">~라고 주장하다</div><div class="word-pos">v.phr.</div><div class="word-deriv">—</div></div>
+<div class="word-row"><div class="word-en">just as A, so B</div><div class="word-ko">A하는 것처럼 B도</div><div class="word-pos">conj.phr.</div><div class="word-deriv">—</div></div>
+<div class="word-row"><div class="word-en">artefact</div><div class="word-ko">인공물 (영국식 철자 = artifact)</div><div class="word-pos">n.</div><div class="word-deriv">—</div></div>
+<div class="word-row"><div class="word-en">imply</div><div class="word-ko">시사하다, 함축하다</div><div class="word-pos">v.</div><div class="word-deriv">implication (n.), implicit (adj.)</div></div>
+<div class="word-row"><div class="word-en">artisan</div><div class="word-ko">장인, 기능공</div><div class="word-pos">n.</div><div class="word-deriv">—</div></div>
+<div class="word-row"><div class="word-en">divine</div><div class="word-ko">신성한</div><div class="word-pos">adj.</div><div class="word-deriv">divinity (n.)</div></div>
+<div class="word-row"><div class="word-en">creator</div><div class="word-ko">창조자</div><div class="word-pos">n.</div><div class="word-deriv">create (v.), creation (n.)</div></div>
+<div class="word-row"><div class="word-en">be meant to V</div><div class="word-ko">~하도록 의도되다</div><div class="word-pos">v.phr.</div><div class="word-deriv">mean (v.)</div></div>
+<div class="word-row"><div class="word-en">be supposed to V</div><div class="word-ko">~하기로 되어 있다</div><div class="word-pos">v.phr.</div><div class="word-deriv">suppose (v.)</div></div>
+<div class="word-row"><div class="word-en">conclude</div><div class="word-ko">결론짓다</div><div class="word-pos">v.</div><div class="word-deriv">conclusion (n.), conclusive (adj.)</div></div>
+</div>
+</div>
+</div>
+
+<!-- ④ 전문해석 -->
+<div class="tab-content" id="p5-trans">
+<div class="card">
+<h3>Translation</h3>
+<div class="sub">자연스러운 한국어 의역</div>
+<div class="translation">
+비유(analogy)는 철학에서 두 가지 서로 다른 기능을 수행할 수 있다. 때로는, 예를 들어 플라톤의 글에서 흔히 그러하듯이, 비유는 단순히 어떤 것을 예시(illustrate)하기 위한 역할만을 한다. 소크라테스가 '선(Good)'을 태양과 비교할 때, 그는 단지 태양이라는 이미지를 사용해 자신의 '선'에 대한 논증을 생생하게 보여 주려는 것일 뿐일지도 모른다. 그러나 다른 경우, 비유는 어떤 논증의 필수적인 부분이 될 수도 있다. 신의 존재를 주장하는 가장 유명한 논증 중 하나인 '설계 논증(argument from design)'을 생각해 보라. 이는 고대 스토아 학파로부터 영국 신학자 윌리엄 페일리(William Paley)에 이르기까지 많은 사상가들에 의해 발전되어 온 논증이다. 이 논증은, 시계와 같은 인공물이 그것을 만든 장인의 존재를 시사하듯이, 마찬가지로 우주는 신성한 창조자의 존재를 시사한다고 주장한다. 여기서 시계와의 비유는 단지 어떤 요점을 예시하기 위한 것이 아니다. 오히려 그 비유는 우리가 왜 우주에는 창조자가 있다고 결론지어야 하는지를 보여 주기 위한 것이다.
+</div>
+</div>
+</div>
+
+<!-- ⑤ 주제·요지 -->
+<div class="tab-content" id="p5-theme">
+<div class="card">
+<h3>Theme &amp; Main Idea</h3>
+<div class="sub">주제 · 요지 · 글의 구조</div>
+
+<div class="theme-box">
+<div class="theme-label">TOPIC 주제</div>
+<div class="theme-content">철학에서 비유(analogy)가 수행하는 두 가지 기능</div>
+</div>
+
+<div class="theme-box">
+<div class="theme-label">MAIN IDEA 요지</div>
+<div class="theme-content">철학에서 비유는 두 가지 기능을 가지는데, 하나는 플라톤의 경우처럼 단순히 어떤 요점을 예시하기 위한 것이며, 다른 하나는 설계 논증처럼 논증 자체의 필수적인 부분이 되어 결론의 정당성을 직접적으로 뒷받침한다.</div>
+</div>
+
+<div class="theme-box">
+<div class="theme-label">STRUCTURE 구조 흐름</div>
+<div class="structure-flow">
+<div class="flow-step"><span class="step-num">① 도입</span>비유는 철학에서 두 가지 기능을 수행</div>
+<div class="flow-step"><span class="step-num">② 기능 1</span>예시용 — 플라톤의 소크라테스가 '선'을 태양에 비유</div>
+<div class="flow-step"><span class="step-num">③ 기능 2 도입</span>다른 경우 비유는 논증의 필수적 부분 — 설계 논증 예시</div>
+<div class="flow-step"><span class="step-num">④ 핵심 결론</span>시계-장인 비유 = 우주-창조자 결론을 정당화하는 논증의 일부</div>
+</div>
+</div>
+</div>
+</div>
+
+<!-- ⑥ 배경지식 -->
+<div class="tab-content" id="p5-bg">
+<div class="card">
+<h3>Background Knowledge</h3>
+<div class="sub">지문 이해를 돕는 배경 지식</div>
+<div class="background">
+<h4>1. 플라톤의 '선(the Good)'과 태양의 비유</h4>
+<p>플라톤의 대표작 <strong>《국가》제6권의 "태양의 비유(Sun Analogy)"</strong>에서 소크라테스는 <strong>'선의 이데아(Form of the Good)'</strong>를 태양에 비유한다. 태양이 눈에 보이는 세계에서 빛을 주어 사물을 볼 수 있게 하듯, 선의 이데아는 지성으로 알 수 있는 세계에서 지식과 진리의 원천이 된다는 것이다. 본문이 말하듯 이 비유는 어려운 형이상학 개념을 <strong>"생생하게(bring to life)"</strong> 만드는 예시·설명 도구일 뿐, 논증 자체는 아니다.</p>
+
+<h4>2. 설계 논증 (Argument from Design / Teleological Argument)</h4>
+<p>본문이 인용하는 <strong>"설계 논증"</strong>은 신 존재 증명의 5대 고전 논증 중 하나로 <strong>"목적론적 논증(teleological argument)"</strong>이라고도 불린다. 자연 세계의 복잡한 질서·기능을 보면 그것을 설계한 지적 존재(=신)가 있어야 한다는 추론이다. 고대 <strong>스토아 학파(Stoics)</strong>가 우주의 질서를 신적 이성(Logos)의 증거로 본 데서 시작해, 18세기 영국 신학자 <strong>William Paley(1743-1805)</strong>가 《Natural Theology》(1802)에서 시계공 비유로 완성했다.</p>
+
+<h4>3. Paley의 시계공 논증 (Watchmaker Analogy)</h4>
+<p>Paley가 1802년 제시한 비유: <strong>"황야를 걷다 시계를 발견했다면, 그 정교한 구조를 보고 누군가 그것을 만들었음을 의심하지 않을 것이다. 우주는 시계보다 훨씬 복잡하므로, 더더욱 창조자(divine creator)가 있어야 한다."</strong> 본문 ⑥번 문장의 "artefact such as a watch ~ artisan / universe ~ divine creator"가 바로 이 논증의 정식 형태다. 이 비유는 단순한 예시가 아니라 결론을 정당화하는 추론 구조 자체다.</p>
+
+<h4>4. 비유의 두 기능 — 예시적 비유 vs 논증적 비유</h4>
+<p>본문이 구분하는 두 기능은 <strong>철학 방법론(philosophical methodology)</strong>의 핵심 구분이다.<br>
+• <strong>(1) 예시적 비유(illustrative analogy)</strong>: 비유를 빼도 논증이 성립; 비유는 이해를 돕는 보조 장치. 예) 플라톤의 태양 비유.<br>
+• <strong>(2) 논증적 비유(argumentative analogy)</strong>: 비유를 빼면 논증이 무너짐; 비유 자체가 추론의 핵심 근거. 예) Paley의 시계공 비유.<br>
+이 구분은 어떤 철학 텍스트를 비판적으로 읽을 때 <strong>"이 비유가 단순한 설명인가, 논증의 일부인가"</strong>를 묻는 분석 도구로 활용된다.</p>
+</div>
+</div>
+</div>
+
+<!-- ⑦ 변형문제 -->
+<div class="tab-content" id="p5-quiz">
+<div class="card">
+<h3>Practice Questions</h3>
+<div class="sub">5지선다 인터랙티브 + 서술형 2문항 (답 직접 작성)</div>
+
+<!-- Q1 주제추론 -->
+<div class="quiz-block">
+<div class="quiz-q"><span class="qtype">주제추론</span>1. 윗글의 주제로 가장 적절한 것은?</div>
+<ul class="quiz-opts" id="q5-1">
+<li onclick="check(5,1,1,false)"><span class="opt-num">①</span> 플라톤과 윌리엄 페일리의 사상적 영향 관계</li>
+<li onclick="check(5,1,2,true)"><span class="opt-num">②</span> 철학에서 비유가 수행하는 두 가지 기능의 구분</li>
+<li onclick="check(5,1,3,false)"><span class="opt-num">③</span> 신의 존재를 증명하기 위한 다양한 논증 방식</li>
+<li onclick="check(5,1,4,false)"><span class="opt-num">④</span> 고대 그리스 철학과 영국 신학의 공통점</li>
+<li onclick="check(5,1,5,false)"><span class="opt-num">⑤</span> 시계와 우주의 정교한 설계가 가진 유사성</li>
+</ul>
+<div class="quiz-fb" id="fb-q5-1"></div>
+<button class="reset-btn" onclick="resetQuiz(5,1)">↺ 다시 풀기</button>
+</div>
+
+<!-- Q2 빈칸추론 -->
+<div class="quiz-block">
+<div class="quiz-q"><span class="qtype">빈칸추론</span>2. 다음 빈칸에 들어갈 말로 가장 적절한 것은?</div>
+<div class="quiz-passage">On other occasions, however, the analogy can be an ____________ part of an argument. … Here the analogy with the watch is not meant simply to illustrate a point. Rather, the analogy is supposed to show why we should conclude that the universe has a creator.</div>
+<ul class="quiz-opts" id="q5-2">
+<li onclick="check(5,2,1,false)"><span class="opt-num">①</span> optional</li>
+<li onclick="check(5,2,2,false)"><span class="opt-num">②</span> decorative</li>
+<li onclick="check(5,2,3,true)"><span class="opt-num">③</span> integral</li>
+<li onclick="check(5,2,4,false)"><span class="opt-num">④</span> contradictory</li>
+<li onclick="check(5,2,5,false)"><span class="opt-num">⑤</span> irrelevant</li>
+</ul>
+<div class="quiz-fb" id="fb-q5-2"></div>
+<button class="reset-btn" onclick="resetQuiz(5,2)">↺ 다시 풀기</button>
+</div>
+
+<!-- Q3 어법 -->
+<div class="quiz-block">
+<div class="quiz-q"><span class="qtype">어법</span>3. 다음 중 어법상 어색한 것은?</div>
+<div class="quiz-passage">When Socrates compares the Good with the sun, he may simply ①be using the image of the sun to help bring to life his arguments about the Good. … Consider one of the most ②popular arguments for the existence of God, the 'argument from design', ③that has been advanced by many thinkers, from the ancient Stoics to British theologian William Paley. The argument holds ④that just as an artefact such as a watch implies the existence of an artisan, so the universe implies the existence of a divine creator. … Rather, the analogy ⑤is supposed to show why we should conclude that the universe has a creator.</div>
+<ul class="quiz-opts" id="q5-3">
+<li onclick="check(5,3,1,false)"><span class="opt-num">①</span> be using</li>
+<li onclick="check(5,3,2,false)"><span class="opt-num">②</span> popular</li>
+<li onclick="check(5,3,3,true)"><span class="opt-num">③</span> that → which (계속적 용법)</li>
+<li onclick="check(5,3,4,false)"><span class="opt-num">④</span> that</li>
+<li onclick="check(5,3,5,false)"><span class="opt-num">⑤</span> is supposed</li>
+</ul>
+<div class="quiz-fb" id="fb-q5-3"></div>
+<button class="reset-btn" onclick="resetQuiz(5,3)">↺ 다시 풀기</button>
+</div>
+
+<!-- Q4 내용불일치 -->
+<div class="quiz-block">
+<div class="quiz-q"><span class="qtype">내용불일치</span>4. 윗글의 내용과 일치하지 <u>않는</u> 것은?</div>
+<ul class="quiz-opts" id="q5-4">
+<li onclick="check(5,4,1,false)"><span class="opt-num">①</span> 비유는 철학에서 두 가지 서로 다른 기능을 수행할 수 있다.</li>
+<li onclick="check(5,4,2,false)"><span class="opt-num">②</span> 플라톤에서는 비유가 흔히 어떤 요점을 단순히 예시하기 위한 역할을 한다.</li>
+<li onclick="check(5,4,3,false)"><span class="opt-num">③</span> 설계 논증은 고대 스토아 학파부터 윌리엄 페일리까지 발전되어 왔다.</li>
+<li onclick="check(5,4,4,true)"><span class="opt-num">④</span> 설계 논증에서 시계 비유는 단지 요점을 예시하기 위한 보조 도구일 뿐이다.</li>
+<li onclick="check(5,4,5,false)"><span class="opt-num">⑤</span> 설계 논증은 인공물과 장인의 관계처럼 우주와 창조자의 관계를 주장한다.</li>
+</ul>
+<div class="quiz-fb" id="fb-q5-4"></div>
+<button class="reset-btn" onclick="resetQuiz(5,4)">↺ 다시 풀기</button>
+</div>
+
+<!-- Q5 글의순서 -->
+<div class="quiz-block">
+<div class="quiz-q"><span class="qtype">글의순서</span>5. 주어진 글 다음에 이어질 글의 순서로 가장 적절한 것은?</div>
+<div class="quiz-passage">
+<strong>[주어진 글]</strong> Analogies can serve two different functions in philosophy. Sometimes, as seems often the case in Plato, for example, they serve simply to illustrate.<br><br>
+<strong>(A)</strong> Consider one of the most popular arguments for the existence of God, the 'argument from design', which has been advanced by many thinkers. The argument holds that just as an artefact such as a watch implies the existence of an artisan, so the universe implies the existence of a divine creator.<br>
+<strong>(B)</strong> When Socrates compares the Good with the sun, he may simply be using the image of the sun to help bring to life his arguments about the Good. On other occasions, however, the analogy can be an integral part of an argument.<br>
+<strong>(C)</strong> Here the analogy with the watch is not meant simply to illustrate a point. Rather, the analogy is supposed to show why we should conclude that the universe has a creator.
+</div>
+<ul class="quiz-opts" id="q5-5">
+<li onclick="check(5,5,1,false)"><span class="opt-num">①</span> (A) - (B) - (C)</li>
+<li onclick="check(5,5,2,false)"><span class="opt-num">②</span> (A) - (C) - (B)</li>
+<li onclick="check(5,5,3,true)"><span class="opt-num">③</span> (B) - (A) - (C)</li>
+<li onclick="check(5,5,4,false)"><span class="opt-num">④</span> (B) - (C) - (A)</li>
+<li onclick="check(5,5,5,false)"><span class="opt-num">⑤</span> (C) - (B) - (A)</li>
+</ul>
+<div class="quiz-fb" id="fb-q5-5"></div>
+<button class="reset-btn" onclick="resetQuiz(5,5)">↺ 다시 풀기</button>
+</div>
+
+<!-- 서술형 1 -->
+<div class="essay-block">
+<div class="essay-q">[서술형 1] 다음은 윗글의 핵심을 요약한 문장이다. 빈칸 (A), (B)에 들어갈 단어를 본문에서 찾아 쓰시오.</div>
+<div class="essay-cond">조건: 본문의 단어를 그대로 활용 · 각 한 단어</div>
+<div class="quiz-passage">In philosophy, an analogy sometimes serves simply to <strong>(A) __________</strong> a point, as in Plato; on other occasions, however, it can be an <strong>(B) __________</strong> part of an argument, as in the 'argument from design'.</div>
+<textarea class="essay-area" placeholder="(A): &#10;(B): "></textarea>
+<button class="essay-toggle" onclick="toggleAns(5,1)">모범답안 보기 ▼</button>
+<div class="essay-ans" id="ans5-1">
+<strong>(A)</strong> illustrate &nbsp;|&nbsp; <strong>(B)</strong> integral<br>
+<strong>해설:</strong> 본문 ②번 문장 "they serve simply to <em>illustrate</em>"와 ④번 문장 "the analogy can be an <em>integral</em> part of an argument"에서 핵심 단어를 추출한다.
+</div>
+</div>
+
+<!-- 서술형 2 -->
+<div class="essay-block">
+<div class="essay-q">[서술형 2] 설계 논증(argument from design)에서 시계 비유가 단순한 예시가 아닌 이유를 본문 근거를 들어 영어 완전한 문장으로 서술하시오.</div>
+<div class="essay-cond">조건: 완전한 영어 문장 · 35 단어 내외 · "watch"와 "creator" 두 단어 포함</div>
+<textarea class="essay-area" placeholder="여기에 답안을 작성하세요..."></textarea>
+<button class="essay-toggle" onclick="toggleAns(5,2)">모범답안 보기 ▼</button>
+<div class="essay-ans" id="ans5-2">
+<strong>모범답안:</strong> Because the watch analogy is itself the very reason that justifies the conclusion; just as a watch implies an artisan, the universe must imply a creator, so the analogy is an integral part of the argument, not a mere illustration.<br><br>
+<strong>해설:</strong> 본문 ⑥·⑦·⑧번 문장의 핵심 — "시계-장인 관계 = 우주-창조자 관계"라는 비유 자체가 결론을 정당화하는 추론 구조이므로 단순한 예시가 아니라는 점을 명시.
+</div>
+</div>
+
+</div>
+</div>
+
+</div>
+<!-- ============ 지문 5 끝 ============ -->
+
+
+</main>
+
+<script>
+function showPassage(n) {
+  var items = document.querySelectorAll('.passage-list li');
+  for (var i=0; i<items.length; i++) { items[i].classList.remove('active'); }
+  items[n-1].classList.add('active');
+
+  var blocks = document.querySelectorAll('.passage-block');
+  for (var j=0; j<blocks.length; j++) { blocks[j].classList.remove('active'); }
+  document.getElementById('p'+n).classList.add('active');
+
+  // 각 지문 진입 시 첫 번째 탭(full)으로 초기화
+  showTab(n, 'full');
+  window.scrollTo(0,0);
+}
+
+function showTab(n, tab) {
+  var block = document.getElementById('p'+n);
+  if (!block) return;
+
+  // 해당 지문 내의 탭 버튼 active 토글
+  var btns = block.querySelectorAll('.tab');
+  for (var i=0; i<btns.length; i++) { btns[i].classList.remove('active'); }
+  var idxMap = {'full':0, 'analysis':1, 'words':2, 'trans':3, 'theme':4, 'bg':5, 'quiz':6};
+  if (btns[idxMap[tab]]) btns[idxMap[tab]].classList.add('active');
+
+  // 해당 지문 내의 탭 콘텐츠 active 토글
+  var contents = block.querySelectorAll('.tab-content');
+  for (var j=0; j<contents.length; j++) { contents[j].classList.remove('active'); }
+  var target = document.getElementById('p'+n+'-'+tab);
+  if (target) target.classList.add('active');
+}
+
+function check(n, q, opt, isCorrect) {
+  var ul = document.getElementById('q'+n+'-'+q);
+  var fb = document.getElementById('fb-q'+n+'-'+q);
+  if (!ul || !fb) return;
+
+  var items = ul.querySelectorAll('li');
+  // 이미 정답을 맞힌 경우 추가 클릭 무시
+  for (var i=0; i<items.length; i++) {
+    if (items[i].classList.contains('correct')) return;
+  }
+
+  var clicked = items[opt-1];
+  if (isCorrect) {
+    clicked.classList.add('correct');
+    fb.className = 'quiz-fb show ok';
+    fb.innerHTML = '\u2713 \uc815\ub2f5\uc785\ub2c8\ub2e4!';
+  } else {
+    clicked.classList.add('wrong');
+    fb.className = 'quiz-fb show ng';
+    // 정답 위치 자동 표시
+    var correctIdx = -1;
+    var attrs = ul.querySelectorAll('li');
+    for (var k=0; k<attrs.length; k++) {
+      var oc = attrs[k].getAttribute('onclick') || '';
+      if (oc.indexOf(',true)') !== -1) { correctIdx = k; break; }
+    }
+    if (correctIdx >= 0) {
+      attrs[correctIdx].classList.add('correct');
+      fb.innerHTML = '\u2717 \uc624\ub2f5\uc785\ub2c8\ub2e4. \uc815\ub2f5\uc740 \u00ab' + (correctIdx+1) + '\u00bb \ubc88\uc785\ub2c8\ub2e4.';
+    } else {
+      fb.innerHTML = '\u2717 \uc624\ub2f5\uc785\ub2c8\ub2e4.';
+    }
+  }
+}
+
+function resetQuiz(n, q) {
+  var ul = document.getElementById('q'+n+'-'+q);
+  var fb = document.getElementById('fb-q'+n+'-'+q);
+  if (!ul || !fb) return;
+  var items = ul.querySelectorAll('li');
+  for (var i=0; i<items.length; i++) {
+    items[i].classList.remove('correct');
+    items[i].classList.remove('wrong');
+  }
+  fb.className = 'quiz-fb';
+  fb.innerHTML = '';
+}
+
+function toggleAns(n, e) {
+  var ans = document.getElementById('ans'+n+'-'+e);
+  if (!ans) return;
+  ans.classList.toggle('show');
+}
+</script>
+
+</body>
+</html>
+
